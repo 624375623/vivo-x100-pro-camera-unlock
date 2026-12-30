@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 384
+    .line 386
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -29,7 +29,7 @@
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
     .registers 6
 
-    .line 388
+    .line 390
     :try_start_0
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
 
@@ -55,11 +55,11 @@
 
     goto/16 :goto_8e
 
-    .line 389
+    .line 391
     :cond_15
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
 
-    .line 390
+    .line 392
     iget-object v2, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
 
     aget-object v1, v2, v1
@@ -68,14 +68,14 @@
 
     move-result-object v1
 
-    .line 391
+    .line 393
     const-string v2, "hasDataItemValue"
 
     invoke-static {v0, v2, v1}, Lcom/vivo/camera/unlock/HookUtil;->callOneArg(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 392
+    .line 394
     sget-object v3, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {v3, v2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -86,13 +86,13 @@
 
     return-void
 
-    .line 393
+    .line 395
     :cond_2e
     const-string v2, "?"
     :try_end_30
     .catchall {:try_start_0 .. :try_end_30} :catchall_8f
 
-    .line 394
+    .line 396
     :try_start_30
     const-string v3, "mKey"
 
@@ -111,14 +111,14 @@
     :catchall_3b
     move-exception v0
 
-    .line 397
+    .line 399
     :goto_3c
     :try_start_3c
     sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
 
-    .line 398
+    .line 400
     # getter for: Lcom/vivo/camera/unlock/StyleHook;->sLoggedModes:Ljava/util/Set;
     invoke-static {}, Lcom/vivo/camera/unlock/StyleHook;->access$500()Ljava/util/Set;
 
@@ -158,7 +158,7 @@
 
     if-eqz p1, :cond_8d
 
-    .line 399
+    .line 401
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -187,30 +187,30 @@
 
     move-result-object p1
 
-    .line 401
+    .line 403
     invoke-static {p1}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 402
+    .line 404
     const-string v0, "VivoCamUnlock"
 
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_8d
     .catchall {:try_start_3c .. :try_end_8d} :catchall_8f
 
-    .line 406
+    .line 408
     :cond_8d
     goto :goto_a8
 
-    .line 388
+    .line 390
     :cond_8e
     :goto_8e
     return-void
 
-    .line 404
+    .line 406
     :catchall_8f
     move-exception p1
 
-    .line 405
+    .line 407
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -234,7 +234,7 @@
     # invokes: Lcom/vivo/camera/unlock/StyleHook;->logOnce(Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {v0, p1}, Lcom/vivo/camera/unlock/StyleHook;->access$400(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 407
+    .line 409
     :goto_a8
     return-void
 .end method

@@ -140,6 +140,8 @@ public final class StyleHook {
             installPortraitFrontStyleHook(cl);
             installPortraitFrontStyleClickHook(cl);
             installPortraitFrontStyleDiagHook(cl);
+            installPortraitCameraTypeGuardHook(cl);
+            installZoomUiCrashGuardHook(cl);
         } catch (Throwable t) {
             XposedBridge.log(TAG + "style hook install error: " + t);
         }
@@ -459,6 +461,106 @@ public final class StyleHook {
             XposedBridge.log(TAG + "portrait front style onset diag hook installed");
         } catch (Throwable t) {
             XposedBridge.log(TAG + "portrait front style onset diag install error: " + t);
+        }
+    }
+
+    /**
+     * PortraitSettingController.doCheckChangeCameraType() returns "Master" when the selected
+     * style is not present in its built-in support style config list (which happens for the
+     * extra styles injected by this module). The module then stays in portrait with a Master
+     * camera id while ZoomUIController still has portrait's Bokeh ZoomConfig, and
+     * ZoomUIController.k2() throws "cameraType error cameraType=Master". Keep the current
+     * valid portrait camera type instead of switching to Master.
+     */
+    private static void installPortraitCameraTypeGuardHook(final ClassLoader cl) {
+        try {
+            Class<?> cls = Class.forName("com.android.camera.portrait.setting.a", false, cl);
+            Class<?> pl = Class.forName("com.android.camera.setting.api.PreferenceList", false, cl);
+            final Method target;
+            try {
+                target = cls.getDeclaredMethod("doCheckChangeCameraType", String.class,
+                        java.util.List.class, boolean.class, String.class, pl);
+            } catch (NoSuchMethodException e) {
+                XposedBridge.log(TAG + "portrait camera type guard target not found: " + e);
+                return;
+            }
+            target.setAccessible(true);
+            XposedBridge.hookMethod(target, new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam p) {
+                    try {
+                        Object result = p.getResult();
+                        if (!(result instanceof String)) return;
+                        Object self = p.thisObject;
+                        Object sm = HookUtil.getObject(self, "mSettingManager");
+                        if (sm == null) return;
+                        Object mod = HookUtil.callNoArg(sm, "getCurrentModuleId");
+                        if (!"portrait".equals(String.valueOf(HookUtil.callNoArg(mod, "getModuleId")))) return;
+                        Object cam = HookUtil.callNoArg(sm, "getCurrentCameraId");
+                        String curType = String.valueOf(HookUtil.getObject(cam, "mCameraType"));
+                        Object zm = HookUtil.callNoArg(sm, "getZoomManager");
+                        Object cfg = HookUtil.callNoArg(zm, "getZoomConfig");
+                        Object mapObj = HookUtil.getObject(cfg, "cameraTypeZoomScale");
+                        if (!(mapObj instanceof java.util.Map)) return;
+                        java.util.Map map = (java.util.Map) mapObj;
+                        String res = String.valueOf(result);
+                        if (map.containsKey(res)) return;
+                        if (!map.containsKey(curType)) return;
+                        p.setResult(curType);
+                        if (sLoggedModes.add("ctguard_" + res + "_" + curType)) {
+                            String msg = TAG + "portrait cameraType guard: " + res
+                                    + " not in zoomConfig -> keep " + curType;
+                            XposedBridge.log(msg);
+                            Log.i("VivoCamUnlock", msg);
+                        }
+                    } catch (Throwable t) {
+                        logOnce("ctguard_err", TAG + "portrait camera type guard error: " + t);
+                    }
+                }
+            });
+            XposedBridge.log(TAG + "portrait camera type guard hook installed");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + "portrait camera type guard install error: " + t);
+        }
+    }
+
+    /** Last-resort guard: skip ZoomUIController.flush when cameraType has no ZoomConfig. */
+    private static void installZoomUiCrashGuardHook(final ClassLoader cl) {
+        try {
+            Class<?> cls = Class.forName("ii.k", false, cl);
+            Method m = cls.getDeclaredMethod("k2");
+            m.setAccessible(true);
+            XposedBridge.hookMethod(m, new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam p) {
+                    try {
+                        Object self = p.thisObject;
+                        Object sm = HookUtil.getObject(self, "m");
+                        if (sm == null) return;
+                        Object cam = HookUtil.callNoArg(sm, "getCurrentCameraId");
+                        String curType = String.valueOf(HookUtil.getObject(cam, "mCameraType"));
+                        Object zm = HookUtil.callNoArg(sm, "getZoomManager");
+                        Object cfg = HookUtil.callNoArg(zm, "getZoomConfig");
+                        Object mapObj = HookUtil.getObject(cfg, "cameraTypeZoomScale");
+                        if (!(mapObj instanceof java.util.Map)) return;
+                        java.util.Map map = (java.util.Map) mapObj;
+                        if (!map.containsKey(curType)) {
+                            p.setResult(null);
+                            if (sLoggedModes.add("zoomguard_" + curType)) {
+                                String msg = TAG + "zoom flush skipped: cameraType=" + curType
+                                        + " not in " + map.keySet();
+                                XposedBridge.log(msg);
+                                Log.i("VivoCamUnlock", msg);
+                            }
+                        }
+                    } catch (Throwable t) {
+                        logOnce("zoomguard_err", TAG + "zoom ui crash guard error: " + t);
+                    }
+                }
+            });
+            XposedBridge.log(TAG + "zoom ui crash guard hook installed");
+        } catch (Throwable t) {
+            XposedBridge.log(TAG + "zoom ui crash guard install error: " + t);
         }
     }
 

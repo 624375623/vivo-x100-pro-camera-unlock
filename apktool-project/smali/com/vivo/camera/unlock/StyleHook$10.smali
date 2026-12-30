@@ -5,7 +5,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleHook(Ljava/lang/ClassLoader;)V
+    value = Lcom/vivo/camera/unlock/StyleHook;->installZoomUiCrashGuardHook(Ljava/lang/ClassLoader;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 541
+    .line 533
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -27,124 +27,175 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 5
+    .registers 6
 
-    .line 545
+    .line 537
     :try_start_0
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
 
-    if-nez v0, :cond_5
-
-    return-void
-
-    .line 546
-    :cond_5
-    iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
-
-    .line 547
-    const-string v1, "mSettingManager"
+    .line 538
+    const-string v1, "m"
 
     invoke-static {v0, v1}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 548
-    if-nez v0, :cond_10
+    .line 539
+    if-nez v0, :cond_b
 
     return-void
 
-    .line 549
-    :cond_10
-    const-string v1, "getCurrentModuleId"
+    .line 540
+    :cond_b
+    const-string v1, "getCurrentCameraId"
 
     invoke-static {v0, v1}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 550
-    const-string v2, "getModuleId"
+    .line 541
+    const-string v2, "mCameraType"
 
-    invoke-static {v1, v2}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    invoke-static {v1, v2}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
-
-    .line 551
-    const-string v2, "portrait"
 
     invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 542
+    const-string v2, "getZoomManager"
 
-    move-result v1
+    invoke-static {v0, v2}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    if-nez v1, :cond_29
+    move-result-object v0
+
+    .line 543
+    const-string v2, "getZoomConfig"
+
+    invoke-static {v0, v2}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 544
+    const-string v2, "cameraTypeZoomScale"
+
+    invoke-static {v0, v2}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 545
+    instance-of v2, v0, Ljava/util/Map;
+
+    if-nez v2, :cond_32
 
     return-void
+
+    .line 546
+    :cond_32
+    check-cast v0, Ljava/util/Map;
+
+    .line 547
+    invoke-interface {v0, v1}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_84
+
+    .line 548
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v2}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
+
+    .line 549
+    # getter for: Lcom/vivo/camera/unlock/StyleHook;->sLoggedModes:Ljava/util/Set;
+    invoke-static {}, Lcom/vivo/camera/unlock/StyleHook;->access$500()Ljava/util/Set;
+
+    move-result-object p1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "zoomguard_"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-interface {p1, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_84
+
+    .line 550
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "[VivoCamUnlock] zoom flush skipped: cameraType="
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, " not in "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    .line 551
+    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
 
     .line 552
-    :cond_29
-    const-string v1, "getCurrentCameraId"
-
-    invoke-static {v0, v1}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
+    invoke-static {p1}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
     .line 553
-    const-string v1, "isFront"
+    const-string v0, "VivoCamUnlock"
 
-    invoke-static {v0, v1}, Lcom/vivo/camera/unlock/HookUtil;->callNoArg(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    .line 554
-    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    invoke-virtual {v1, v0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_3e
-
-    return-void
-
-    .line 555
-    :cond_3e
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
-
-    .line 556
-    const-string p1, "portrait_front_two_tab_bypass"
-
-    const-string v0, "[VivoCamUnlock] portrait front two-tab style bypass -> false (STYLE menu enabled)"
-
-    # invokes: Lcom/vivo/camera/unlock/StyleHook;->logOnce(Ljava/lang/String;Ljava/lang/String;)V
-    invoke-static {p1, v0}, Lcom/vivo/camera/unlock/StyleHook;->access$400(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_84
+    .catchall {:try_start_0 .. :try_end_84} :catchall_85
 
     .line 558
-    const-string p1, "VivoCamUnlock"
+    :cond_84
+    goto :goto_9e
 
-    const-string v0, "portrait front two-tab style bypass -> false"
-
-    invoke-static {p1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_51
-    .catchall {:try_start_0 .. :try_end_51} :catchall_52
-
-    .line 562
-    goto :goto_6b
-
-    .line 559
-    :catchall_52
+    .line 556
+    :catchall_85
     move-exception p1
 
-    .line 560
+    .line 557
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "[VivoCamUnlock] portrait front two-tab bypass error: "
+    const-string v1, "[VivoCamUnlock] zoom ui crash guard error: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -158,12 +209,12 @@
 
     move-result-object p1
 
-    const-string v0, "portrait_front_two_tab_err"
+    const-string v0, "zoomguard_err"
 
     # invokes: Lcom/vivo/camera/unlock/StyleHook;->logOnce(Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {v0, p1}, Lcom/vivo/camera/unlock/StyleHook;->access$400(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 563
-    :goto_6b
+    .line 559
+    :goto_9e
     return-void
 .end method

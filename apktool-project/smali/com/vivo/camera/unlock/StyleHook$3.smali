@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 197
+    .line 199
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -29,32 +29,32 @@
 .method protected afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
     .registers 8
 
-    .line 201
+    .line 203
     :try_start_0
     iget-object p1, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
 
-    .line 202
+    .line 204
     const-string v0, "mCurrentCamera"
 
     invoke-static {p1, v0}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 203
+    .line 205
     const-string v1, "mCurrentModule"
 
     invoke-static {p1, v1}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 204
+    .line 206
     if-eqz v0, :cond_cb
 
     if-nez v1, :cond_14
 
     goto/16 :goto_cb
 
-    .line 205
+    .line 207
     :cond_14
     const-string v2, "portrait"
 
@@ -76,7 +76,7 @@
 
     return-void
 
-    .line 206
+    .line 208
     :cond_27
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -94,7 +94,7 @@
 
     return-void
 
-    .line 207
+    .line 209
     :cond_36
     const-string v0, "mAllPreference"
 
@@ -102,14 +102,14 @@
 
     move-result-object v0
 
-    .line 208
+    .line 210
     const-string v1, "mModuleSupportPreference"
 
     invoke-static {p1, v1}, Lcom/vivo/camera/unlock/HookUtil;->getObject(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p1
 
-    .line 209
+    .line 211
     instance-of v1, v0, Ljava/util/Map;
 
     if-eqz v1, :cond_ca
@@ -120,17 +120,17 @@
 
     goto/16 :goto_ca
 
-    .line 210
+    .line 212
     :cond_4c
     check-cast v0, Ljava/util/Map;
 
-    .line 211
+    .line 213
     check-cast p1, Ljava/util/Map;
 
-    .line 212
+    .line 214
     nop
 
-    .line 213
+    .line 215
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v1
@@ -152,12 +152,12 @@
 
     move-result-object v3
 
-    .line 214
+    .line 216
     invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 215
+    .line 217
     const-string v5, "pref_custom_style_key"
 
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -168,7 +168,7 @@
 
     const-string v5, "pref_custom_style_parmeter_key"
 
-    .line 216
+    .line 218
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -177,7 +177,7 @@
 
     const-string v5, "pref_style_child_params_key"
 
-    .line 217
+    .line 219
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -186,7 +186,7 @@
 
     goto :goto_5a
 
-    .line 218
+    .line 220
     :cond_81
     invoke-interface {p1, v4}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
@@ -200,25 +200,25 @@
 
     if-eqz v5, :cond_96
 
-    .line 219
+    .line 221
     invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
 
     invoke-interface {p1, v4, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 220
+    .line 222
     add-int/lit8 v2, v2, 0x1
 
-    .line 222
+    .line 224
     :cond_96
     goto :goto_5a
 
-    .line 223
+    .line 225
     :cond_97
     if-lez v2, :cond_c9
 
-    .line 224
+    .line 226
     const-string p1, "portrait_front_style_map"
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -242,7 +242,7 @@
     # invokes: Lcom/vivo/camera/unlock/StyleHook;->logOnce(Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {p1, v0}, Lcom/vivo/camera/unlock/StyleHook;->access$400(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 226
+    .line 228
     const-string p1, "VivoCamUnlock"
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -267,25 +267,25 @@
     :try_end_c9
     .catchall {:try_start_0 .. :try_end_c9} :catchall_cc
 
-    .line 231
+    .line 233
     :cond_c9
     goto :goto_e5
 
-    .line 209
+    .line 211
     :cond_ca
     :goto_ca
     return-void
 
-    .line 204
+    .line 206
     :cond_cb
     :goto_cb
     return-void
 
-    .line 228
+    .line 230
     :catchall_cc
     move-exception p1
 
-    .line 229
+    .line 231
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -309,7 +309,7 @@
     # invokes: Lcom/vivo/camera/unlock/StyleHook;->logOnce(Ljava/lang/String;Ljava/lang/String;)V
     invoke-static {v0, p1}, Lcom/vivo/camera/unlock/StyleHook;->access$400(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 232
+    .line 234
     :goto_e5
     return-void
 .end method

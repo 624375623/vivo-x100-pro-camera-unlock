@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 279
+    .line 281
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -29,7 +29,7 @@
 .method protected afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
     .registers 8
 
-    .line 283
+    .line 285
     const-string v0, "="
 
     :try_start_2
@@ -47,7 +47,7 @@
 
     goto/16 :goto_a9
 
-    .line 284
+    .line 286
     :cond_e
     iget-object v1, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
 
@@ -59,7 +59,7 @@
 
     move-result-object v1
 
-    .line 285
+    .line 287
     const-string v2, "pref_style_"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -78,7 +78,7 @@
 
     return-void
 
-    .line 286
+    .line 288
     :cond_28
     # getter for: Lcom/vivo/camera/unlock/StyleHook;->sLoggedModes:Ljava/util/Set;
     invoke-static {}, Lcom/vivo/camera/unlock/StyleHook;->access$500()Ljava/util/Set;
@@ -125,7 +125,7 @@
 
     if-eqz v2, :cond_a8
 
-    .line 287
+    .line 289
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -158,7 +158,7 @@
 
     move-result-object v2
 
-    .line 288
+    .line 290
     invoke-virtual {p1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->getThrowable()Ljava/lang/Throwable;
 
     move-result-object v3
@@ -171,10 +171,10 @@
 
     move-result-object v2
 
-    .line 289
+    .line 291
     invoke-static {v2}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 290
+    .line 292
     const-string v2, "VivoCamUnlock"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -211,20 +211,20 @@
     :try_end_a8
     .catchall {:try_start_2 .. :try_end_a8} :catchall_aa
 
-    .line 293
+    .line 295
     :cond_a8
     goto :goto_ab
 
-    .line 283
+    .line 285
     :cond_a9
     :goto_a9
     return-void
 
-    .line 292
+    .line 294
     :catchall_aa
     move-exception p1
 
-    .line 294
+    .line 296
     :goto_ab
     return-void
 .end method

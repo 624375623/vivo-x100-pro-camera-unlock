@@ -1,7 +1,7 @@
 # vivo X100 Pro 相机增强模块（LSPosed）
 
 适用机型：vivo X100 Pro（V2324A / PD2324），相机 `com.android.camera` 13.0.50.x。
-当前版本：v1.7.29。
+当前版本：v1.7.30。
 
 ## 功能
 

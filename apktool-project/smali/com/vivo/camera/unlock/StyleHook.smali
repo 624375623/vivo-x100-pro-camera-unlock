@@ -237,7 +237,7 @@
 .method private static getAppContext()Landroid/content/Context;
     .registers 5
 
-    .line 662
+    .line 764
     const/4 v0, 0x0
 
     :try_start_1
@@ -247,7 +247,7 @@
 
     move-result-object v1
 
-    .line 663
+    .line 765
     const-string v2, "currentApplication"
 
     const/4 v3, 0x0
@@ -258,19 +258,19 @@
 
     move-result-object v1
 
-    .line 664
+    .line 766
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 665
+    .line 767
     new-array v2, v3, [Ljava/lang/Object;
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 666
+    .line 768
     instance-of v2, v1, Landroid/content/Context;
 
     if-eqz v2, :cond_21
@@ -284,11 +284,11 @@
     :cond_21
     return-object v0
 
-    .line 667
+    .line 769
     :catchall_22
     move-exception v1
 
-    .line 668
+    .line 770
     return-object v0
 .end method
 
@@ -303,7 +303,7 @@
     :try_start_3
     sget-boolean v0, Lcom/vivo/camera/unlock/StyleHook;->sInstalled:Z
     :try_end_5
-    .catchall {:try_start_3 .. :try_end_5} :catchall_f6
+    .catchall {:try_start_3 .. :try_end_5} :catchall_fc
 
     if-eqz v0, :cond_9
 
@@ -318,7 +318,7 @@
     :try_start_a
     sput-boolean v2, Lcom/vivo/camera/unlock/StyleHook;->sInstalled:Z
     :try_end_c
-    .catchall {:try_start_a .. :try_end_c} :catchall_f6
+    .catchall {:try_start_a .. :try_end_c} :catchall_fc
 
     .line 61
     :try_start_c
@@ -385,7 +385,7 @@
 
     aget-object v10, v4, v8
     :try_end_3e
-    .catchall {:try_start_c .. :try_end_3e} :catchall_dd
+    .catchall {:try_start_c .. :try_end_3e} :catchall_e3
 
     .line 117
     move-object/from16 v11, p0
@@ -577,18 +577,24 @@
 
     .line 142
     invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleDiagHook(Ljava/lang/ClassLoader;)V
-    :try_end_dc
-    .catchall {:try_start_91 .. :try_end_dc} :catchall_dd
-
-    .line 145
-    goto :goto_f4
 
     .line 143
-    :catchall_dd
-    move-exception v0
+    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitCameraTypeGuardHook(Ljava/lang/ClassLoader;)V
 
     .line 144
-    :try_start_de
+    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installZoomUiCrashGuardHook(Ljava/lang/ClassLoader;)V
+    :try_end_e2
+    .catchall {:try_start_91 .. :try_end_e2} :catchall_e3
+
+    .line 147
+    goto :goto_fa
+
+    .line 145
+    :catchall_e3
+    move-exception v0
+
+    .line 146
+    :try_start_e4
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -608,17 +614,17 @@
     move-result-object v0
 
     invoke-static {v0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
-    :try_end_f4
-    .catchall {:try_start_de .. :try_end_f4} :catchall_f6
+    :try_end_fa
+    .catchall {:try_start_e4 .. :try_end_fa} :catchall_fc
 
-    .line 146
-    :goto_f4
+    .line 148
+    :goto_fa
     monitor-exit v1
 
     return-void
 
     .line 57
-    :catchall_f6
+    :catchall_fc
     move-exception v0
 
     monitor-exit v1
@@ -629,7 +635,7 @@
 .method private static installFilterCollectionHook(Ljava/lang/ClassLoader;)V
     .registers 15
 
-    .line 615
+    .line 717
     const/4 v0, 0x7
 
     new-array v1, v0, [Ljava/lang/String;
@@ -676,15 +682,15 @@
 
     aput-object v5, v1, v2
 
-    .line 624
-    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$12;
+    .line 726
+    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$14;
 
-    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$12;-><init>()V
+    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$14;-><init>()V
 
-    .line 638
+    .line 740
     nop
 
-    .line 639
+    .line 741
     move v5, v3
 
     move v6, v5
@@ -694,13 +700,13 @@
 
     aget-object v7, v1, v5
 
-    .line 641
+    .line 743
     :try_start_32
     invoke-static {v7, v3, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v8
 
-    .line 642
+    .line 744
     invoke-virtual {v8}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object v8
@@ -714,7 +720,7 @@
 
     aget-object v11, v8, v10
 
-    .line 643
+    .line 745
     const-string v12, "getFilterCollectionType"
 
     invoke-virtual {v11}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -735,33 +741,33 @@
 
     if-ne v12, v4, :cond_59
 
-    .line 644
+    .line 746
     invoke-static {v11, v2}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
     :try_end_56
     .catchall {:try_start_32 .. :try_end_56} :catchall_5d
 
-    .line 645
+    .line 747
     add-int/lit8 v6, v6, 0x1
 
-    .line 646
+    .line 748
     goto :goto_5c
 
-    .line 642
+    .line 744
     :cond_59
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_3c
 
-    .line 651
+    .line 753
     :cond_5c
     :goto_5c
     goto :goto_7e
 
-    .line 649
+    .line 751
     :catchall_5d
     move-exception v8
 
-    .line 650
+    .line 752
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -792,13 +798,13 @@
 
     invoke-static {v7}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 639
+    .line 741
     :goto_7e
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_2e
 
-    .line 653
+    .line 755
     :cond_81
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -820,14 +826,14 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 654
+    .line 756
     return-void
 .end method
 
 .method private static installFrontFlashGuardHook(Ljava/lang/ClassLoader;)V
     .registers 9
 
-    .line 382
+    .line 384
     :try_start_0
     const-string v0, "com.android.camera.setting.preference.UIListPreference"
 
@@ -837,15 +843,15 @@
 
     move-result-object p0
 
-    .line 384
+    .line 386
     new-instance v0, Lcom/vivo/camera/unlock/StyleHook$7;
 
     invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$7;-><init>()V
 
-    .line 409
+    .line 411
     nop
 
-    .line 410
+    .line 412
     invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object p0
@@ -861,12 +867,12 @@
 
     aget-object v5, p0, v3
 
-    .line 411
+    .line 413
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 412
+    .line 414
     const-string v7, "setValue"
 
     invoke-virtual {v7, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -883,7 +889,7 @@
 
     if-eqz v6, :cond_47
 
-    .line 413
+    .line 415
     :cond_2c
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
@@ -895,7 +901,7 @@
 
     if-ne v6, v7, :cond_47
 
-    .line 414
+    .line 416
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
     move-result-object v6
@@ -906,24 +912,24 @@
 
     if-ne v6, v7, :cond_47
 
-    .line 415
+    .line 417
     const/4 v6, 0x1
 
     invoke-virtual {v5, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 416
+    .line 418
     invoke-static {v5, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 417
+    .line 419
     add-int/lit8 v4, v4, 0x1
 
-    .line 410
+    .line 412
     :cond_47
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_14
 
-    .line 420
+    .line 422
     :cond_4a
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -947,14 +953,14 @@
     :try_end_60
     .catchall {:try_start_0 .. :try_end_60} :catchall_61
 
-    .line 423
+    .line 425
     goto :goto_78
 
-    .line 421
+    .line 423
     :catchall_61
     move-exception p0
 
-    .line 422
+    .line 424
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -975,7 +981,7 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 424
+    .line 426
     :goto_78
     return-void
 .end method
@@ -983,7 +989,7 @@
 .method private static installLivePhotoHook(Ljava/lang/ClassLoader;)V
     .registers 15
 
-    .line 573
+    .line 675
     const/16 v0, 0x8
 
     new-array v1, v0, [Ljava/lang/String;
@@ -1036,15 +1042,15 @@
 
     aput-object v5, v1, v2
 
-    .line 583
-    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$11;
+    .line 685
+    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$13;
 
-    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$11;-><init>()V
+    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$13;-><init>()V
 
-    .line 595
+    .line 697
     nop
 
-    .line 596
+    .line 698
     move v5, v3
 
     move v6, v5
@@ -1054,13 +1060,13 @@
 
     aget-object v7, v1, v5
 
-    .line 598
+    .line 700
     :try_start_38
     invoke-static {v7, v3, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v8
 
-    .line 599
+    .line 701
     invoke-virtual {v8}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object v8
@@ -1074,7 +1080,7 @@
 
     aget-object v11, v8, v10
 
-    .line 600
+    .line 702
     const-string v12, "isSupportLivePhoto"
 
     invoke-virtual {v11}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -1095,33 +1101,33 @@
 
     if-ne v12, v4, :cond_5f
 
-    .line 601
+    .line 703
     invoke-static {v11, v2}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
     :try_end_5c
     .catchall {:try_start_38 .. :try_end_5c} :catchall_63
 
-    .line 602
+    .line 704
     add-int/lit8 v6, v6, 0x1
 
-    .line 603
+    .line 705
     goto :goto_62
 
-    .line 599
+    .line 701
     :cond_5f
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_42
 
-    .line 608
+    .line 710
     :cond_62
     :goto_62
     goto :goto_84
 
-    .line 606
+    .line 708
     :catchall_63
     move-exception v8
 
-    .line 607
+    .line 709
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -1152,13 +1158,13 @@
 
     invoke-static {v7}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 596
+    .line 698
     :goto_84
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_34
 
-    .line 610
+    .line 712
     :cond_87
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -1180,14 +1186,159 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 611
+    .line 713
+    return-void
+.end method
+
+.method private static installPortraitCameraTypeGuardHook(Ljava/lang/ClassLoader;)V
+    .registers 7
+
+    .line 477
+    :try_start_0
+    const-string v0, "com.android.camera.portrait.setting.a"
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 478
+    const-string v2, "com.android.camera.setting.api.PreferenceList"
+
+    invoke-static {v2, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object p0
+    :try_end_d
+    .catchall {:try_start_0 .. :try_end_d} :catchall_56
+
+    .line 481
+    :try_start_d
+    const-string v2, "doCheckChangeCameraType"
+
+    const/4 v3, 0x5
+
+    new-array v3, v3, [Ljava/lang/Class;
+
+    const-class v4, Ljava/lang/String;
+
+    aput-object v4, v3, v1
+
+    const-class v1, Ljava/util/List;
+
+    const/4 v4, 0x1
+
+    aput-object v1, v3, v4
+
+    sget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    const/4 v5, 0x2
+
+    aput-object v1, v3, v5
+
+    const-class v1, Ljava/lang/String;
+
+    const/4 v5, 0x3
+
+    aput-object v1, v3, v5
+
+    const/4 v1, 0x4
+
+    aput-object p0, v3, v1
+
+    invoke-virtual {v0, v2, v3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p0
+    :try_end_2c
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_d .. :try_end_2c} :catch_3e
+    .catchall {:try_start_d .. :try_end_2c} :catchall_56
+
+    .line 486
+    nop
+
+    .line 487
+    :try_start_2d
+    invoke-virtual {p0, v4}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    .line 488
+    new-instance v0, Lcom/vivo/camera/unlock/StyleHook$9;
+
+    invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$9;-><init>()V
+
+    invoke-static {p0, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+
+    .line 521
+    const-string p0, "[VivoCamUnlock] portrait camera type guard hook installed"
+
+    invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+
+    .line 524
+    goto :goto_6d
+
+    .line 483
+    :catch_3e
+    move-exception p0
+
+    .line 484
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "[VivoCamUnlock] portrait camera type guard target not found: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+    :try_end_55
+    .catchall {:try_start_2d .. :try_end_55} :catchall_56
+
+    .line 485
+    return-void
+
+    .line 522
+    :catchall_56
+    move-exception p0
+
+    .line 523
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "[VivoCamUnlock] portrait camera type guard install error: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+
+    .line 525
+    :goto_6d
     return-void
 .end method
 
 .method private static installPortraitFrontPreResetHook(Ljava/lang/ClassLoader;)V
     .registers 7
 
-    .line 311
+    .line 313
     :try_start_0
     const-string v0, "com.android.camera.setting.SettingSupportManager"
 
@@ -1197,10 +1348,10 @@
 
     move-result-object p0
 
-    .line 313
+    .line 315
     nop
 
-    .line 314
+    .line 316
     invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object p0
@@ -1214,7 +1365,7 @@
 
     aget-object v3, p0, v2
 
-    .line 315
+    .line 317
     const-string v4, "filterSettingForModule"
 
     invoke-virtual {v3}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -1227,7 +1378,7 @@
 
     if-eqz v4, :cond_36
 
-    .line 316
+    .line 318
     invoke-virtual {v3}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
     move-result-object v4
@@ -1240,7 +1391,7 @@
 
     const-class v4, Ljava/util/Map;
 
-    .line 317
+    .line 319
     invoke-virtual {v3}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
     move-result-object v5
@@ -1253,13 +1404,13 @@
 
     if-eqz v4, :cond_36
 
-    .line 318
+    .line 320
     nop
 
-    .line 319
+    .line 321
     goto :goto_3a
 
-    .line 314
+    .line 316
     :cond_36
     add-int/lit8 v2, v2, 0x1
 
@@ -1268,46 +1419,46 @@
     :cond_39
     const/4 v3, 0x0
 
-    .line 322
+    .line 324
     :goto_3a
     if-nez v3, :cond_42
 
-    .line 323
+    .line 325
     const-string p0, "[VivoCamUnlock] portrait front pre-reset hook target not found"
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 324
+    .line 326
     return-void
 
-    .line 326
+    .line 328
     :cond_42
     const/4 p0, 0x1
 
     invoke-virtual {v3, p0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 327
+    .line 329
     new-instance p0, Lcom/vivo/camera/unlock/StyleHook$6;
 
     invoke-direct {p0}, Lcom/vivo/camera/unlock/StyleHook$6;-><init>()V
 
     invoke-static {v3, p0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 368
+    .line 370
     const-string p0, "[VivoCamUnlock] portrait front pre-reset support map hook installed"
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_53
     .catchall {:try_start_0 .. :try_end_53} :catchall_54
 
-    .line 371
+    .line 373
     goto :goto_6b
 
-    .line 369
+    .line 371
     :catchall_54
     move-exception p0
 
-    .line 370
+    .line 372
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1328,7 +1479,7 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 372
+    .line 374
     :goto_6b
     return-void
 .end method
@@ -1336,7 +1487,7 @@
 .method private static installPortraitFrontStyleClickHook(Ljava/lang/ClassLoader;)V
     .registers 10
 
-    .line 474
+    .line 576
     :try_start_0
     const-string v0, "com.android.camera.ui.moduleui.additionui.styleui.c0"
 
@@ -1346,22 +1497,22 @@
 
     move-result-object v0
 
-    .line 476
+    .line 578
     const-string v2, "com.android.camera.entity.StyleDataEntity"
 
     invoke-static {v2, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 477
-    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$9;
+    .line 579
+    new-instance v2, Lcom/vivo/camera/unlock/StyleHook$11;
 
-    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$9;-><init>()V
+    invoke-direct {v2}, Lcom/vivo/camera/unlock/StyleHook$11;-><init>()V
 
-    .line 512
+    .line 614
     nop
 
-    .line 513
+    .line 615
     invoke-virtual {v0}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object v0
@@ -1377,12 +1528,12 @@
 
     aget-object v6, v0, v4
 
-    .line 514
+    .line 616
     invoke-virtual {v6}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v7
 
-    .line 515
+    .line 617
     const-string v8, "p"
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1399,7 +1550,7 @@
 
     if-eqz v7, :cond_4f
 
-    .line 516
+    .line 618
     :cond_32
     invoke-virtual {v6}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
@@ -1411,7 +1562,7 @@
 
     if-ne v7, v8, :cond_4f
 
-    .line 517
+    .line 619
     invoke-virtual {v6}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
     move-result-object v7
@@ -1424,24 +1575,24 @@
 
     if-eqz v7, :cond_4f
 
-    .line 518
+    .line 620
     const/4 v7, 0x1
 
     invoke-virtual {v6, v7}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 519
+    .line 621
     invoke-static {v6, v2}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 520
+    .line 622
     add-int/lit8 v5, v5, 0x1
 
-    .line 513
+    .line 615
     :cond_4f
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1a
 
-    .line 523
+    .line 625
     :cond_52
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -1465,14 +1616,14 @@
     :try_end_68
     .catchall {:try_start_0 .. :try_end_68} :catchall_69
 
-    .line 526
+    .line 628
     goto :goto_80
 
-    .line 524
+    .line 626
     :catchall_69
     move-exception p0
 
-    .line 525
+    .line 627
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1493,7 +1644,7 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 527
+    .line 629
     :goto_80
     return-void
 .end method
@@ -1501,7 +1652,7 @@
 .method private static installPortraitFrontStyleDiagHook(Ljava/lang/ClassLoader;)V
     .registers 6
 
-    .line 429
+    .line 431
     :try_start_0
     const-string v0, "com.android.camera.addition.style.StyleAddition"
 
@@ -1511,14 +1662,14 @@
 
     move-result-object v0
 
-    .line 430
+    .line 432
     const-string v2, "com.android.camera.setting.api.PreferenceList"
 
     invoke-static {v2, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 431
+    .line 433
     const-string v2, "onSettingChanged"
 
     const/4 v3, 0x1
@@ -1531,31 +1682,31 @@
 
     move-result-object p0
 
-    .line 432
+    .line 434
     invoke-virtual {p0, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 433
+    .line 435
     new-instance v0, Lcom/vivo/camera/unlock/StyleHook$8;
 
     invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$8;-><init>()V
 
     invoke-static {p0, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 459
+    .line 461
     const-string p0, "[VivoCamUnlock] portrait front style onset diag hook installed"
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_28
     .catchall {:try_start_0 .. :try_end_28} :catchall_29
 
-    .line 462
+    .line 464
     goto :goto_40
 
-    .line 460
+    .line 462
     :catchall_29
     move-exception p0
 
-    .line 461
+    .line 463
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1576,7 +1727,7 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 463
+    .line 465
     :goto_40
     return-void
 .end method
@@ -1584,7 +1735,7 @@
 .method private static installPortraitFrontStyleHook(Ljava/lang/ClassLoader;)V
     .registers 3
 
-    .line 537
+    .line 639
     :try_start_0
     const-string v0, "com.android.camera.ui.moduleui.additionui.menuoption.BaseMenuManager"
 
@@ -1594,7 +1745,7 @@
 
     move-result-object p0
 
-    .line 539
+    .line 641
     const-string v0, "isTwoTabStyleMenuOption"
 
     new-array v1, v1, [Ljava/lang/Class;
@@ -1603,33 +1754,33 @@
 
     move-result-object p0
 
-    .line 540
+    .line 642
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 541
-    new-instance v0, Lcom/vivo/camera/unlock/StyleHook$10;
+    .line 643
+    new-instance v0, Lcom/vivo/camera/unlock/StyleHook$12;
 
-    invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$10;-><init>()V
+    invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$12;-><init>()V
 
     invoke-static {p0, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 565
+    .line 667
     const-string p0, "[VivoCamUnlock] portrait front style menu hook installed (two-tab bypass)"
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_20
     .catchall {:try_start_0 .. :try_end_20} :catchall_21
 
-    .line 568
+    .line 670
     goto :goto_38
 
-    .line 566
+    .line 668
     :catchall_21
     move-exception p0
 
-    .line 567
+    .line 669
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1650,7 +1801,7 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 569
+    .line 671
     :goto_38
     return-void
 .end method
@@ -1658,7 +1809,7 @@
 .method private static installStyleSupportHook(Ljava/lang/ClassLoader;)V
     .registers 10
 
-    .line 156
+    .line 158
     const-string v0, "com.android.camera.setting.SettingManager"
 
     const/4 v1, 0x1
@@ -1670,7 +1821,7 @@
 
     move-result-object v3
 
-    .line 157
+    .line 159
     const-string v4, "isSupportSetting"
 
     new-array v5, v1, [Ljava/lang/Class;
@@ -1683,28 +1834,28 @@
 
     move-result-object v3
 
-    .line 158
+    .line 160
     new-instance v4, Lcom/vivo/camera/unlock/StyleHook$2;
 
     invoke-direct {v4}, Lcom/vivo/camera/unlock/StyleHook$2;-><init>()V
 
     invoke-static {v3, v4}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 182
+    .line 184
     const-string v3, "[VivoCamUnlock] portrait front style support hook installed"
 
     invoke-static {v3}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_21
     .catchall {:try_start_4 .. :try_end_21} :catchall_22
 
-    .line 185
+    .line 187
     goto :goto_39
 
-    .line 183
+    .line 185
     :catchall_22
     move-exception v3
 
-    .line 184
+    .line 186
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1725,7 +1876,7 @@
 
     invoke-static {v3}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 192
+    .line 194
     :goto_39
     const/4 v3, 0x2
 
@@ -1736,7 +1887,7 @@
 
     move-result-object v4
 
-    .line 194
+    .line 196
     const-string v5, "setModuleSupportPreference"
 
     const/4 v6, 0x4
@@ -1765,31 +1916,31 @@
 
     move-result-object v4
 
-    .line 196
+    .line 198
     invoke-virtual {v4, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 197
+    .line 199
     new-instance v5, Lcom/vivo/camera/unlock/StyleHook$3;
 
     invoke-direct {v5}, Lcom/vivo/camera/unlock/StyleHook$3;-><init>()V
 
     invoke-static {v4, v5}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 234
+    .line 236
     const-string v4, "[VivoCamUnlock] portrait front style support map hook installed"
 
     invoke-static {v4}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_6a
     .catchall {:try_start_3a .. :try_end_6a} :catchall_6b
 
-    .line 237
+    .line 239
     goto :goto_82
 
-    .line 235
+    .line 237
     :catchall_6b
     move-exception v4
 
-    .line 236
+    .line 238
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1810,7 +1961,7 @@
 
     invoke-static {v4}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 240
+    .line 242
     :goto_82
     :try_start_82
     const-string v4, "com.android.camera.addition.style.StyleAddition"
@@ -1819,14 +1970,14 @@
 
     move-result-object v4
 
-    .line 241
+    .line 243
     const-string v5, "configPreviewParam"
 
     new-array v6, v3, [Ljava/lang/Class;
 
     const-string v7, "com.android.camera.utils.cameradevice.param.CameraParam"
 
-    .line 242
+    .line 244
     invoke-static {v7, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v7
@@ -1835,43 +1986,43 @@
 
     const-string v7, "com.android.camera.cameradevice.api.param.PreviewParam"
 
-    .line 243
+    .line 245
     invoke-static {v7, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v7
 
     aput-object v7, v6, v1
 
-    .line 241
+    .line 243
     invoke-virtual {v4, v5, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v4
 
-    .line 244
+    .line 246
     invoke-virtual {v4, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 245
+    .line 247
     new-instance v5, Lcom/vivo/camera/unlock/StyleHook$4;
 
     invoke-direct {v5}, Lcom/vivo/camera/unlock/StyleHook$4;-><init>()V
 
     invoke-static {v4, v5}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 271
+    .line 273
     const-string v4, "[VivoCamUnlock] portrait front style preview diag hook installed"
 
     invoke-static {v4}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_b0
     .catchall {:try_start_82 .. :try_end_b0} :catchall_b1
 
-    .line 274
+    .line 276
     goto :goto_c8
 
-    .line 272
+    .line 274
     :catchall_b1
     move-exception v4
 
-    .line 273
+    .line 275
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1892,14 +2043,14 @@
 
     invoke-static {v4}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 277
+    .line 279
     :goto_c8
     :try_start_c8
     invoke-static {v0, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 278
+    .line 280
     const-string v0, "changeSetting"
 
     new-array v3, v3, [Ljava/lang/Class;
@@ -1916,28 +2067,28 @@
 
     move-result-object p0
 
-    .line 279
+    .line 281
     new-instance v0, Lcom/vivo/camera/unlock/StyleHook$5;
 
     invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$5;-><init>()V
 
     invoke-static {p0, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 296
+    .line 298
     const-string p0, "[VivoCamUnlock] style setting change log hook installed"
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
     :try_end_e9
     .catchall {:try_start_c8 .. :try_end_e9} :catchall_ea
 
-    .line 299
+    .line 301
     goto :goto_101
 
-    .line 297
+    .line 299
     :catchall_ea
     move-exception p0
 
-    .line 298
+    .line 300
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1958,32 +2109,106 @@
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 300
+    .line 302
     :goto_101
+    return-void
+.end method
+
+.method private static installZoomUiCrashGuardHook(Ljava/lang/ClassLoader;)V
+    .registers 3
+
+    .line 530
+    :try_start_0
+    const-string v0, "ii.k"
+
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+
+    move-result-object p0
+
+    .line 531
+    const-string v0, "k2"
+
+    new-array v1, v1, [Ljava/lang/Class;
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object p0
+
+    .line 532
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    .line 533
+    new-instance v0, Lcom/vivo/camera/unlock/StyleHook$10;
+
+    invoke-direct {v0}, Lcom/vivo/camera/unlock/StyleHook$10;-><init>()V
+
+    invoke-static {p0, v0}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+
+    .line 561
+    const-string p0, "[VivoCamUnlock] zoom ui crash guard hook installed"
+
+    invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+    :try_end_20
+    .catchall {:try_start_0 .. :try_end_20} :catchall_21
+
+    .line 564
+    goto :goto_38
+
+    .line 562
+    :catchall_21
+    move-exception p0
+
+    .line 563
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "[VivoCamUnlock] zoom ui crash guard install error: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+
+    .line 565
+    :goto_38
     return-void
 .end method
 
 .method private static isStyleAvailable(Ljava/lang/String;)Z
     .registers 6
 
-    .line 673
+    .line 775
     sget-object v0, Lcom/vivo/camera/unlock/StyleHook;->sCtx:Landroid/content/Context;
 
-    .line 674
+    .line 776
     const/4 v1, 0x1
 
     if-nez v0, :cond_6
 
     return v1
 
-    .line 676
+    .line 778
     :cond_6
     :try_start_6
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
 
-    .line 677
+    .line 779
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2012,20 +2237,20 @@
 
     move-result p0
 
-    .line 678
+    .line 780
     const/4 v0, 0x0
 
     if-nez p0, :cond_2b
 
     return v0
 
-    .line 679
+    .line 781
     :cond_2b
     invoke-virtual {v2, p0}, Landroid/content/res/Resources;->obtainTypedArray(I)Landroid/content/res/TypedArray;
 
     move-result-object p0
 
-    .line 680
+    .line 782
     invoke-virtual {p0}, Landroid/content/res/TypedArray;->length()I
 
     move-result v2
@@ -2034,27 +2259,27 @@
 
     move v0, v1
 
-    .line 681
+    .line 783
     :cond_36
     invoke-virtual {p0}, Landroid/content/res/TypedArray;->recycle()V
     :try_end_39
     .catchall {:try_start_6 .. :try_end_39} :catchall_3a
 
-    .line 682
+    .line 784
     return v0
 
-    .line 683
+    .line 785
     :catchall_3a
     move-exception p0
 
-    .line 684
+    .line 786
     return v1
 .end method
 
 .method private static logOnce(Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    .line 657
+    .line 759
     sget-object v0, Lcom/vivo/camera/unlock/StyleHook;->sLoggedModes:Ljava/util/Set;
 
     invoke-interface {v0, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
@@ -2065,7 +2290,7 @@
 
     invoke-static {p1}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
-    .line 658
+    .line 760
     :cond_b
     return-void
 .end method
