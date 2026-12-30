@@ -1,0 +1,386 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: zHOfWlUR5wnposMdPY9CsoGTD0E3Zc8L4UVEARMpGmU=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: WzAnH4qATjWhXirfZV9hhq2JTDLVygOYESqEFcsB0Ks=
+
+Name: assets/icons/btn_colormode_ricoh_gr.png
+SHA-256-Digest: yNYzUdWsj08YyQiaiXWGmhWMQ8QCZaQl3Y/Wqm+C294=
+
+Name: assets/icons/cold_shadow.png
+SHA-256-Digest: vYf1CyRu4NTuXiyKYXEep9S+0p8osb8bSYhK4lh/JOE=
+
+Name: assets/icons/cold_white.png
+SHA-256-Digest: 1fC0znCEn4fn369FcdR+CPmrvS5Ip6JMwqzBdacJRyw=
+
+Name: assets/icons/humanity_gelatin_silver.png
+SHA-256-Digest: y6nMaWgvkxdpwT5jTnF9HJ3Rkk7SRM9m/lnU2Fx38Vc=
+
+Name: assets/icons/humanity_life.png
+SHA-256-Digest: WJQRZADQXaTIrHIXvJ2IVEbdhObdC9DwxCH15AUlIZg=
+
+Name: assets/icons/humanity_portrait.png
+SHA-256-Digest: 0GAGdFBoBPRpVTsdJqZAH/FyuVeay5V1l5ojfBExHCc=
+
+Name: assets/icons/humanity_street.png
+SHA-256-Digest: Df0n1i21LkH05zApRxlg1eEfeRwUCyl8JcS2wNIf2+o=
+
+Name: assets/icons/modern.png
+SHA-256-Digest: U1bF3e+uR29rD5eXyfxX0KGnopmU2AG8txQ0DQUbmk4=
+
+Name: assets/icons/muted.png
+SHA-256-Digest: q53aFrgjbI3hp/WHWG7zhwX4sdgxxAL5YmIf0T4rpbs=
+
+Name: assets/icons/pack_film.png
+SHA-256-Digest: Wt/2XcURZtuDDnvBbxsIuGO2fuy1yK2wzpDoT7NVq2M=
+
+Name: assets/icons/ricoh_gr.png
+SHA-256-Digest: bEd5HyRXB+kUOsq0h67g8CEbaSw9F5DubbxpUATVPL0=
+
+Name: assets/icons/ricoh_positive.png
+SHA-256-Digest: pmGk8X5a+gpYSws31x5C6RBw1aZLt45YSX8K8lAzej4=
+
+Name: assets/icons/stylecolor_new_zeiss_nature.png
+SHA-256-Digest: ZhNDU5W6PfaI2JN3u4F5pTP+LDt17Gujb9+Ax+3ykEI=
+
+Name: assets/icons/sunny.png
+SHA-256-Digest: vQshirxtRiTs3SiTeVj5NypDnZKQQwsQPxHzCLhHYBY=
+
+Name: assets/icons/vibrant.png
+SHA-256-Digest: CeTNgtwSligTQtYlgXSVnxSFClIzJFlw6d+IIPBeUCE=
+
+Name: assets/icons/warm_light.png
+SHA-256-Digest: Nf7aiYcY+8bbZ1ojhvilk2NxOlKtxi2Ph9ckYcSchto=
+
+Name: assets/luts/filter_103.png
+SHA-256-Digest: 2Kgso3HBBcA2YVBVo3f6I0ffUI/dErP7yHNMXBNbsdM=
+
+Name: assets/luts/filter_105.png
+SHA-256-Digest: xKMYKGpZfm936P5uCZklG/M6ne3PAidbhtObWypeiAU=
+
+Name: assets/luts/filter_106.png
+SHA-256-Digest: szeSupMd9Ii1dmREELV/MtLM2FxHZXiHTa5/NKzhwOw=
+
+Name: assets/luts/filter_107.png
+SHA-256-Digest: NQBvjZN0sPzwO7WQZ6qNeQOnYBxJk4tI281lx5/tAIk=
+
+Name: assets/luts/filter_108.png
+SHA-256-Digest: 2v7yWka6/DxiX4DE3IJRtTw+8X728PrAXpOH4W1gzCA=
+
+Name: assets/luts/filter_110.png
+SHA-256-Digest: Kl1PcD4ATxYKSZ8Y+GKXlg9eQ0S5fPv7LQCc28Kpfa8=
+
+Name: assets/luts/filter_111.png
+SHA-256-Digest: d/wt0ZzSK4h25Iuu6ehrkZMR15WsgnZq63hjuWVv+4Q=
+
+Name: assets/luts/filter_112.png
+SHA-256-Digest: gHNb91k4heCLuUfnBMitRw3eV+CqnP/N3D/LGgnAxvE=
+
+Name: assets/luts/filter_113.png
+SHA-256-Digest: TwfiV0CBiNFrezScR7C+NxbN+85DgXsXqOvW72sexlI=
+
+Name: assets/luts/filter_114.png
+SHA-256-Digest: HY8W8QsjKzrJ/OIOYS3KAIQHLwurgRLnBSmaqk1PIKQ=
+
+Name: assets/luts/filter_116.png
+SHA-256-Digest: qCLY0/KcQW9Cs640UNUphn5QNPVaURjbad9rRo3OWqI=
+
+Name: assets/luts/filter_117.png
+SHA-256-Digest: +U/Mbo/iZyAuGfH1Gg/dg/qky6kEAK+dwjGtjFmOjEQ=
+
+Name: assets/luts/filter_118.png
+SHA-256-Digest: 7neBNvMm1GTMLphsK1iC4Kgnl2ePZrVExRzj+0Hlqic=
+
+Name: assets/luts/filter_119.png
+SHA-256-Digest: 07Xmvw77tZYyr3k7jYeNuwYMsHhIjd9yv13ghqMqr/I=
+
+Name: assets/luts/filter_123.png
+SHA-256-Digest: XlD5UxEfjKUeFVhm5UCXBgWC61+jHVOreGCPZlNrfm0=
+
+Name: assets/luts/filter_124.png
+SHA-256-Digest: /a74Rg/xRylw91m1lWsWL5J2pmjfB40oZrmF8xmSNhM=
+
+Name: assets/luts/filter_125.png
+SHA-256-Digest: 95qNAlHE22Li9JslWPvgsvUW8d5+53/ULYZQKpkI64E=
+
+Name: assets/luts/filter_126.png
+SHA-256-Digest: uHxxDdhZ0K6ripKWPdFN+iaMPJfJCEdXvG+J2W+CeyI=
+
+Name: assets/luts/filter_127.png
+SHA-256-Digest: 7Z5qsVZtdbiK1qWwl2ZQ9Tcepr84LgTSJ5QzwMFOfeE=
+
+Name: assets/luts/filter_128.png
+SHA-256-Digest: strALElNk0uBaikiYkOjPtUXlLN1N2TFogJ6AM/i3PU=
+
+Name: assets/luts/filter_129.png
+SHA-256-Digest: AGnCnPWCQSC8fSLv7MtcSxx4FPCB4CHnTzu3kbVcYkc=
+
+Name: assets/luts/filter_130.png
+SHA-256-Digest: Vmy462HhzZXR4yM3GE26nL719cAoj1nMo5GUKNshUWA=
+
+Name: assets/luts/filter_131.png
+SHA-256-Digest: JD5q+LvJhFk1suVc2+pLGIAHv192YTdTEyS4NORNnvc=
+
+Name: assets/luts/filter_132.png
+SHA-256-Digest: 3TOi91LXWy2kFVW+7rEkDUocP7X5/OxbyRYn+VPwbQk=
+
+Name: assets/luts/filter_133.png
+SHA-256-Digest: yZjuiglOIm9/as24Pc1hBeU3VmQ1HQamFzsTUqwISMA=
+
+Name: assets/luts/filter_134.png
+SHA-256-Digest: aLhmpU1g5k5kqOsjVu2ixFNq+cKmZ5PyzotBs+gioSM=
+
+Name: assets/luts/filter_136.png
+SHA-256-Digest: jDCdPIugyzRHT+b9nG1RNfzWKOupPdj8SjZsyh1Zw7c=
+
+Name: assets/luts/filter_137.png
+SHA-256-Digest: 2G8QWRe2mTumS59ITyc9GQtnTnZbu274fbZfT22u/6M=
+
+Name: assets/luts/filter_138.png
+SHA-256-Digest: ufrFppkbifvCW+0VGmSJHrL0MzRZmERIqyPI/VYRLbg=
+
+Name: assets/luts/filter_139.png
+SHA-256-Digest: 0f5wk8kgrJBrJ1NNAXitBpkVGmQuoGZushJYXK0x98w=
+
+Name: assets/luts/filter_141.png
+SHA-256-Digest: w2ZL5cId0lg/cSwmkbux6CAYFHlFRiRwEfPh8AzmTss=
+
+Name: assets/luts/filter_142.png
+SHA-256-Digest: Unp30/PX3mU9afG6xUNa+k/lsYbwlT2uSoc8mAqPxo0=
+
+Name: assets/luts/filter_143.png
+SHA-256-Digest: hGgAVo+9oBfzAp2MyRYeT/FcMcM3xgU+ksnTt59XrtQ=
+
+Name: assets/luts/filter_144.png
+SHA-256-Digest: Bu/TErWqeTrFirDJkc7tSP8BUXx1gKr/ZBzskWR5tl0=
+
+Name: assets/luts/filter_145.png
+SHA-256-Digest: wDYnp8PEGiWuzlbCNcSubxfVfdR2+l1De3mYrzocFpM=
+
+Name: assets/luts/filter_152.png
+SHA-256-Digest: AepIZGcJ0qj6rzgAQ9pECpVUipbPqp+KKXlpzJXTXNU=
+
+Name: assets/luts/filter_153.png
+SHA-256-Digest: asYx9ELN24c3n+ySW0kiKaQVSmneQ3rFA1IM5tLyaIQ=
+
+Name: assets/luts/filter_163.png
+SHA-256-Digest: zKL8H84tajUikk6U4E7QMKIptF+gLoEu85ORbHA0INI=
+
+Name: assets/luts/filter_167.png
+SHA-256-Digest: iX+5lBg+zyBQ+P2Yft4M8+t+k+OhJnfmJial/yO6HNs=
+
+Name: assets/luts/filter_200.png
+SHA-256-Digest: GzuF/TSuza+ZtOi+T6sGxzB2AeGUQ4MsZ6I1qNvrvlI=
+
+Name: assets/luts/filter_201.png
+SHA-256-Digest: tGbDHWfj32B/Y8mkAC1onFXuoGDAbOR77WHuQ209wzE=
+
+Name: assets/luts/filter_202.png
+SHA-256-Digest: MnM98TltKcNN7TtiaOi9ddxeH7Uhm+z9hcfYxGtY/TM=
+
+Name: assets/luts/filter_2230.png
+SHA-256-Digest: Q8CHMnzn6a+zPwZtP51xpgNGNrMi76irxK8XLET5kgY=
+
+Name: assets/luts/filter_2231.png
+SHA-256-Digest: hOS0yHq5MPAIqdUspDFVL7tISMalcLw4Z00wU4t7ej8=
+
+Name: assets/luts/filter_2232.png
+SHA-256-Digest: JhdbT21yDnpLLnDuHR7WI7xidTFDHDRTQIoljvrJqjY=
+
+Name: assets/luts/filter_2233.png
+SHA-256-Digest: DjWz3AC75xV+p9ggvWi+tbIMChoeaxY2o9pqZfIOFVA=
+
+Name: assets/luts/filter_2234.png
+SHA-256-Digest: u98lPy1p6BMMRdK6dRhUFqj32UFgJHOXnCySHgvPmqY=
+
+Name: assets/luts/filter_2235.png
+SHA-256-Digest: +HQDPexFgEZThmq0+5k6OSDwjSGkl6ul7WAALmj45m4=
+
+Name: assets/luts/filter_2236.png
+SHA-256-Digest: b6bnwKS77Aly+ijWPkevcdm5VRwkdmdvH0t7nfDhJ5c=
+
+Name: assets/luts/filter_2242.png
+SHA-256-Digest: zURy8/yxNDihYvvwL7A9PYee56BCp7dyjgTfWqsO/uA=
+
+Name: assets/luts/filter_2334.png
+SHA-256-Digest: RRqCp107gSmYibshv6Bf4ysYiLmteDcLHJ9UJb14H7E=
+
+Name: assets/luts/filter_235.png
+SHA-256-Digest: UFyHJXh7Imusz1VmN7IT8JvOWNyeDxKpHUmEWIKW8fs=
+
+Name: assets/luts/filter_5207.png
+SHA-256-Digest: f8LMy3d0YiJV4LzYkHbgWCfNVBpK43T18vD6nzF5VPk=
+
+Name: assets/luts/filter_5219.png
+SHA-256-Digest: dZDyex2etOAwF+aFXIEUs/37ielGXcuPcn707blqOOg=
+
+Name: assets/movieicons/filter_new_type_lut_makalong.webp
+SHA-256-Digest: 3KzlOmECJz+GtcfoZwK7pibno26MRnK0ECNaFqFD/RQ=
+
+Name: assets/movieicons/filter_new_type_lut_wanfeng.webp
+SHA-256-Digest: F7R3+fvXIXLaxYPC4PS7QHx3NJSpCgTx4lYAavcAqy0=
+
+Name: assets/movieicons/filter_new_type_lut_xiyou.webp
+SHA-256-Digest: 2spYZfCW2oohzS+JUlGtZgeWUlFMt8I2i2dwwp8KNhA=
+
+Name: assets/movieicons/filter_new_type_lut_youge.webp
+SHA-256-Digest: m4frSqt72nGmxE5UnL6rc61s59wdB/jCeCUtMB8E5WA=
+
+Name: assets/movieicons/ic_filter_name_harbor_wind_night.webp
+SHA-256-Digest: kAAagwZpeqnSu5AseFLNIFaiPUmvdZFJviQQ7UvvIR4=
+
+Name: assets/movieicons/ic_filter_name_natural_portrait.webp
+SHA-256-Digest: tPHTBLFjXaCzNaRDFh1MPgNVoz8ogV+DscBPf5SwlvQ=
+
+Name: assets/movieicons/ic_filter_name_retro_color.webp
+SHA-256-Digest: XH9lJCS5tzmSjcH1BRidzGMOy35aaqNA43TTniKcSt0=
+
+Name: assets/movieicons/ic_filter_name_summer_sea_breeze.webp
+SHA-256-Digest: y3iH1o2NbbYQGjoP67D7oLlyNLq0947agUPN7WC+/3Y=
+
+Name: assets/movieicons/ic_filter_name_warm_time.webp
+SHA-256-Digest: h3n0YVnMmAXsvTVinmH5br9vUpffYNTMqau/r0nx3b8=
+
+Name: assets/movieicons/ic_filter_new_zeiss_nature_item.webp
+SHA-256-Digest: 47uwfST07ntt37DHyoOIm6hczf4qpMan+V4nGNzLwTM=
+
+Name: assets/movieicons/ic_movie_lut_name_clear_blue.webp
+SHA-256-Digest: zyDtYogilY/n84pxIRLyuozxvFv8i/2+iF/3ImXMXJ8=
+
+Name: assets/movieicons/ic_movie_lut_name_cold_glue.webp
+SHA-256-Digest: uiIrjQBi3sPMbIQJybfwES0GjkVXyHXcWAK3W+bhpfs=
+
+Name: assets/movieicons/ic_movie_lut_name_cool_silver.webp
+SHA-256-Digest: UNYhyZmJrKaoTTu+YG8Fm36+Vbe4pDAWCb/kL0kaVWM=
+
+Name: assets/movieicons/ic_movie_lut_name_daylight_film.webp
+SHA-256-Digest: E2U7roQzOUtVDJ8nIlVeof8fp3f8BR0pSa/ywZR9zvg=
+
+Name: assets/movieicons/ic_movie_lut_name_fuji_nc.webp
+SHA-256-Digest: eVglRq1EWUw4jd2OZfuq6EsscEDQQRaLqNsW8Valw+I=
+
+Name: assets/movieicons/ic_movie_lut_name_modern.webp
+SHA-256-Digest: Gkpn5KyR/yRGEmqxOJkp89ub7fUsHok6MU6XKGxXA50=
+
+Name: assets/movieicons/ic_movie_lut_name_positive.webp
+SHA-256-Digest: 1tY6NVpvYTAkiGyEVi2PWgN3vYffToNshLh0vacOnBE=
+
+Name: assets/movieicons/ic_movie_lut_name_sunnyday.webp
+SHA-256-Digest: kCn1gYfDIlNvaR5TPtwYVLxsLGfL1y2ilW3oXvixEwQ=
+
+Name: assets/movieicons/stylecolor_black_and_white_item.webp
+SHA-256-Digest: H2yquujRuvaYOHm99lTeJY0z4sjMMT53UYaqPayz0sk=
+
+Name: assets/movieicons/stylecolor_bright_item_en.webp
+SHA-256-Digest: Rs/g3sGZyKMb2Rb7dURgRz4JL8COhPWvYXp+WnMFTG4=
+
+Name: assets/movieicons/stylecolor_film_item.webp
+SHA-256-Digest: UM+8lN94IzFR0/HwK3ot3xyU42I/W5jyfOZPIVWOEf0=
+
+Name: assets/movieicons/stylecolor_ricoh_gr_item.webp
+SHA-256-Digest: pJigCEL2bwtQkUCFegGj/ejcCYIALZseZxy5zlz3Az0=
+
+Name: assets/movieluts/new_filter_black_and_white.png
+SHA-256-Digest: I8DZULHS0rfnOXDjBVCyLOaR96MvQB6Fanqc3qbK1xE=
+
+Name: assets/movieluts/new_filter_clear_blue_lut.png
+SHA-256-Digest: 7uWeg07pckE2RgK3Y0rgoLKWCOdkB0qyCgUdJ3fmUBQ=
+
+Name: assets/movieluts/new_filter_cold_white.png
+SHA-256-Digest: 95vGXN+50jNJX51nopxNHeyYFKiUyE4G+9frH8CuPh4=
+
+Name: assets/movieluts/new_filter_color_vivid.png
+SHA-256-Digest: 8vSG54JpJ+qhwl7hpTp2iHCnb9QU/i+N6E5GzMdxJR4=
+
+Name: assets/movieluts/new_filter_fushi_cc.png
+SHA-256-Digest: 5y/ZZ8eZoLWgDyU3oizyjS4B8XdtOpb2VXENPwZdL84=
+
+Name: assets/movieluts/new_filter_grapefruit.png
+SHA-256-Digest: fLSODPR1GRfknyyX3OW1Vt31uQfG8KgZgiBbPlNHV8Y=
+
+Name: assets/movieluts/new_filter_hk_night.png
+SHA-256-Digest: swJLvUGbwtRvoGFbnAEfc0RB3J+pU703OKyXwY3/dsQ=
+
+Name: assets/movieluts/new_filter_marca.png
+SHA-256-Digest: oyc+0M33MmGrg7IP/p2vrcSCfd45y/q/wW5Vh1T8F5U=
+
+Name: assets/movieluts/new_filter_natural_portrait.png
+SHA-256-Digest: Lhnhuoiekc3UYi65wlLcd8JtI0ET70yzAb2ovuu7zCA=
+
+Name: assets/movieluts/new_filter_negative.png
+SHA-256-Digest: QM+WR3sJrW+hJQrLEknM7j8svYAOn5OwbfeAcUD3nc8=
+
+Name: assets/movieluts/new_filter_nightwind.png
+SHA-256-Digest: FI14zExEVSZYo5MGz3FftphbwmAeMVlxNPoJaAh3JJU=
+
+Name: assets/movieluts/new_filter_positive_lut.png
+SHA-256-Digest: I7+chJQMV//evOCtrOFUbPbuEhK72QLKh/rcP0sE4to=
+
+Name: assets/movieluts/new_filter_retro.png
+SHA-256-Digest: UgL79YVKD9VzONGpANzxow3qIjAF5zoN3r+nWVJwrm0=
+
+Name: assets/movieluts/new_filter_ricoh_gr.png
+SHA-256-Digest: xOfCFu9qrh6m5ezjdJ6KHk3q1czPFD7IFd59a3aryXE=
+
+Name: assets/movieluts/new_filter_stylecolor_film.png
+SHA-256-Digest: YIGuvS9Gzb/ARQL8oieknBvkUeYR9W+PMVpVWJ1IowA=
+
+Name: assets/movieluts/new_filter_summer_sea.png
+SHA-256-Digest: pDznYS29bOd8nbaPUhbt5MVOKbMeetRDeYmaDGSQ4Gw=
+
+Name: assets/movieluts/new_filter_warm_time.png
+SHA-256-Digest: bZxtm0lCxSrNnIh0bCeZ+/o9sR8/dyj754tM2yrZV44=
+
+Name: assets/movieluts/new_filter_yogurt.png
+SHA-256-Digest: hahIZhHN/HKV4wGjQb/L7TONz/c+yysxA22Q6ySk3y4=
+
+Name: assets/movieluts/new_movie_lut_5207.png
+SHA-256-Digest: LCylas0Pm/w7PAjvdpuUGZFWhusuY/5VxCVM2kFEbfU=
+
+Name: assets/movieluts/new_movie_lut_5219.png
+SHA-256-Digest: S8MjXJ97rjBzcrwi0WLc/tiDWQSMqjAVlwnbUcp0FZg=
+
+Name: assets/movieluts/new_movie_lut_cold_silver_salt.png
+SHA-256-Digest: XYoEE9aMQ2c7OMS9wEqN/eMOk0SBom0HxM+imtq9WVQ=
+
+Name: assets/movieluts/new_movie_lut_daylight_film.png
+SHA-256-Digest: b+9bYYpbDenq5L7uOHXU0Cxnp5z7zuSe1k1+8wMG5Ag=
+
+Name: assets/movieluts/new_movie_lut_modern_film.png
+SHA-256-Digest: VyJ7z+PGI8nRyIzmiDA8EAqHtwaigY5DFROQuDndZ9I=
+
+Name: assets/movieluts/new_movie_lut_new_zeiss_nature.png
+SHA-256-Digest: E/RvZ/hI0SVHTPkNskNVrSueb6eIiMLmwAgJ9hZRF70=
+
+Name: assets/movieluts/new_movie_lut_sunny_day.png
+SHA-256-Digest: RQDChHcnFujD/hL2R4XVGjAlFM0KEnqam3uxZiiZUf8=
+
+Name: assets/xposed_init
+SHA-256-Digest: 8JptqrKZQjGZVzUANtBXy2Pp6U86frAptIN3Jl50XKE=
+
+Name: classes.dex
+SHA-256-Digest: G6JgvvaMk95lIJgzuY9xSxCFJrHOrBRa3U2g4DaFqkc=
+
+Name: classes2.dex
+SHA-256-Digest: 4a1dwNPPekYZOccz8BaxJTrKVod70zO9T9YekLAYvxA=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: K7pq3uiT7VSfuVnxCzDzBFQ6JA/mcAux8wa4w8pIFjg=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: 6nzfy3Hoxu0nCpA3o9KBQ9UR+bgjYRfPbgS2RCyolWA=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: a+aDfZAsDpfGXktPBJYN/QRBcfZ5B5/KBWNzBzm+F7w=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: NHe/QDOlF7PrTH+f66WafmT+vuE3bop8NbnP0QvtBEY=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: rumgrEnD2gVjDDcu1OIplvkRsfzEPut7Qy2Wz/JYS00=
+
+Name: resources.arsc
+SHA-256-Digest: 3Dv5x+rn7fWirszKwI8kXQdijDGqVLAcQ0J+P2BFCMo=
+
