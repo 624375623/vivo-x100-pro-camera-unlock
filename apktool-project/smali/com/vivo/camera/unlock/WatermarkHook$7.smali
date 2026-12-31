@@ -16,7 +16,7 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .locals 0
 
     .line 543
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
@@ -27,7 +27,7 @@
 
 # virtual methods
 .method protected afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 6
+    .locals 4
 
     .line 546
     const-string v0, "VivoCamUnlock"
@@ -36,12 +36,12 @@
 
     move-result v1
 
-    if-eqz v1, :cond_9
+    if-eqz v1, :cond_0
 
     return-void
 
     .line 547
-    :cond_9
+    :cond_0
     invoke-virtual {p1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->getResult()Ljava/lang/Object;
 
     move-result-object p1
@@ -49,12 +49,12 @@
     .line 548
     instance-of v1, p1, Ljava/lang/String;
 
-    if-nez v1, :cond_12
+    if-nez v1, :cond_1
 
     return-void
 
     .line 549
-    :cond_12
+    :cond_1
     check-cast p1, Ljava/lang/String;
 
     .line 550
@@ -65,7 +65,7 @@
     move-result v1
 
     .line 551
-    if-ltz v1, :cond_23
+    if-ltz v1, :cond_2
 
     add-int/lit8 v1, v1, 0x1
 
@@ -73,20 +73,20 @@
 
     move-result-object v1
 
-    goto :goto_24
+    goto :goto_0
 
-    :cond_23
+    :cond_2
     move-object v1, p1
 
     .line 552
-    :goto_24
+    :goto_0
     const-string v2, "sanrio_"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_85
+    if-eqz v2, :cond_5
 
     const-string v2, "sanrio_null"
 
@@ -94,7 +94,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_85
+    if-nez v2, :cond_5
 
     const-string v2, "null"
 
@@ -102,13 +102,13 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3d
+    if-eqz v1, :cond_3
 
-    goto :goto_85
+    goto :goto_2
 
     .line 554
-    :cond_3d
-    :try_start_3d
+    :cond_3
+    :try_start_0
     new-instance v1, Ljava/io/File;
 
     invoke-direct {v1, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -118,7 +118,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_6c
+    if-nez v2, :cond_4
 
     .line 556
     invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
@@ -155,15 +155,15 @@
     move-result-object p1
 
     invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_6c
-    .catchall {:try_start_3d .. :try_end_6c} :catchall_6d
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 561
-    :cond_6c
-    goto :goto_84
+    :cond_4
+    goto :goto_1
 
     .line 559
-    :catchall_6d
+    :catchall_0
     move-exception p1
 
     .line 560
@@ -188,11 +188,11 @@
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 562
-    :goto_84
+    :goto_1
     return-void
 
     .line 552
-    :cond_85
-    :goto_85
+    :cond_5
+    :goto_2
     return-void
 .end method

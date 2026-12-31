@@ -16,9 +16,9 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .locals 0
 
-    .line 137
+    .line 147
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -27,61 +27,60 @@
 
 # virtual methods
 .method protected afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 4
+    .locals 2
 
-    .line 140
+    .line 150
     invoke-virtual {p1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->hasThrowable()Z
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_0
 
     return-void
 
-    .line 142
-    :cond_7
-    :try_start_7
+    .line 152
+    :cond_0
+    :try_start_0
     invoke-virtual {p1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->getResult()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 143
+    .line 153
     instance-of v1, v0, [Ljava/lang/String;
 
-    if-eqz v1, :cond_12
+    if-eqz v1, :cond_1
 
     check-cast v0, [Ljava/lang/String;
 
-    goto :goto_15
+    goto :goto_0
 
-    :cond_12
+    :cond_1
     const/4 v0, 0x0
 
     new-array v0, v0, [Ljava/lang/String;
 
-    .line 144
-    :goto_15
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->mergeWithPool([Ljava/lang/String;)[Ljava/lang/String;
+    .line 154
+    :goto_0
     invoke-static {v0}, Lcom/vivo/camera/unlock/WatermarkHook;->access$100([Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v1
 
-    .line 145
-    if-eq v1, v0, :cond_1e
+    .line 155
+    if-eq v1, v0, :cond_2
 
     invoke-virtual {p1, v1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
-    :try_end_1e
-    .catchall {:try_start_7 .. :try_end_1e} :catchall_1f
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 148
-    :cond_1e
-    goto :goto_38
+    .line 158
+    :cond_2
+    goto :goto_1
 
-    .line 146
-    :catchall_1f
+    .line 156
+    :catchall_0
     move-exception p1
 
-    .line 147
+    .line 157
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -104,7 +103,7 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 149
-    :goto_38
+    .line 159
+    :goto_1
     return-void
 .end method

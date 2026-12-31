@@ -264,7 +264,10 @@
     :catchall_85
     move-exception p0
 
+    :try_start_86
     monitor-exit v0
+    :try_end_87
+    .catchall {:try_start_86 .. :try_end_87} :catchall_85
 
     throw p0
 .end method

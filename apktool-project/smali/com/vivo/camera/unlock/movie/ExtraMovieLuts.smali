@@ -4234,7 +4234,7 @@
 
     .line 1268
     :try_start_0
-    const-string v0, "com.android.camera.ui.moduleui.additionui.filter.h"
+    const-string v0, "com.android.camera.ui.moduleui.additionui.filter.n"
 
     const/4 v1, 0x0
 
@@ -4340,7 +4340,7 @@
 
     .line 560
     :try_start_0
-    const-string v0, "com.android.camera.ui.moduleui.additionui.movielut.f"
+    const-string v0, "com.android.camera.ui.moduleui.additionui.movielut.e"
 
     const/4 v1, 0x0
 
@@ -4393,7 +4393,7 @@
 
     .line 1206
     :try_start_0
-    const-string v0, "x7.b"
+    const-string v0, "v7.b"
 
     const/4 v1, 0x0
 
@@ -4409,7 +4409,7 @@
     invoke-static {v0, v2}, Lde/robv/android/xposed/XposedBridge;->hookAllConstructors(Ljava/lang/Class;Lde/robv/android/xposed/XC_MethodHook;)Ljava/util/Set;
 
     .line 1216
-    const-string v0, "x7.c"
+    const-string v0, "v7.c"
 
     invoke-static {v0, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
@@ -4653,7 +4653,7 @@
 
     .line 1313
     :try_start_0
-    const-string v0, "ve.j"
+    const-string v0, "pe.j"
 
     const/4 v1, 0x0
 

@@ -564,25 +564,25 @@
     invoke-static {v0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
 
     .line 136
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installStyleSupportHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installStyleSupportHook(Ljava/lang/ClassLoader;)V
 
     .line 139
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installFrontFlashGuardHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installFrontFlashGuardHook(Ljava/lang/ClassLoader;)V
 
     .line 140
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleHook(Ljava/lang/ClassLoader;)V
 
     .line 141
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleClickHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleClickHook(Ljava/lang/ClassLoader;)V
 
     .line 142
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleDiagHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitFrontStyleDiagHook(Ljava/lang/ClassLoader;)V
 
     .line 143
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitCameraTypeGuardHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installPortraitCameraTypeGuardHook(Ljava/lang/ClassLoader;)V
 
     .line 144
-    invoke-static/range {p0 .. p0}, Lcom/vivo/camera/unlock/StyleHook;->installZoomUiCrashGuardHook(Ljava/lang/ClassLoader;)V
+    invoke-static {v11}, Lcom/vivo/camera/unlock/StyleHook;->installZoomUiCrashGuardHook(Ljava/lang/ClassLoader;)V
     :try_end_e2
     .catchall {:try_start_91 .. :try_end_e2} :catchall_e3
 
@@ -627,7 +627,10 @@
     :catchall_fc
     move-exception v0
 
+    :try_start_fd
     monitor-exit v1
+    :try_end_fe
+    .catchall {:try_start_fd .. :try_end_fe} :catchall_fc
 
     throw v0
 .end method
@@ -1489,7 +1492,7 @@
 
     .line 576
     :try_start_0
-    const-string v0, "com.android.camera.ui.moduleui.additionui.styleui.c0"
+    const-string v0, "com.android.camera.ui.moduleui.additionui.styleui.p"
 
     const/4 v1, 0x0
 

@@ -14,11 +14,17 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$seasonal:Lcom/vivo/camera/unlock/SeasonalWatermarks;
 
-    .line 86
+
+# direct methods
+.method constructor <init>(Lcom/vivo/camera/unlock/SeasonalWatermarks;)V
+    .locals 0
+
+    .line 88
+    iput-object p1, p0, Lcom/vivo/camera/unlock/WatermarkHook$1;->val$seasonal:Lcom/vivo/camera/unlock/SeasonalWatermarks;
+
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -27,40 +33,44 @@
 
 # virtual methods
 .method protected afterHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 4
+    .locals 2
 
-    .line 89
+    .line 97
+    iget-object v0, p0, Lcom/vivo/camera/unlock/WatermarkHook$1;->val$seasonal:Lcom/vivo/camera/unlock/SeasonalWatermarks;
+
+    invoke-virtual {v0, p1}, Lcom/vivo/camera/unlock/SeasonalWatermarks;->leaveRestore(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+
+    .line 98
     invoke-virtual {p1}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->hasThrowable()Z
 
     move-result v0
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_0
 
     return-void
 
-    .line 91
-    :cond_7
-    :try_start_7
+    .line 100
+    :cond_0
+    :try_start_0
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
 
-    if-eqz v0, :cond_10
+    if-eqz v0, :cond_1
 
     iget-object p1, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->thisObject:Ljava/lang/Object;
 
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->enrichCoreMap(Ljava/lang/Object;)V
     invoke-static {p1}, Lcom/vivo/camera/unlock/WatermarkHook;->access$000(Ljava/lang/Object;)V
-    :try_end_10
-    .catchall {:try_start_7 .. :try_end_10} :catchall_11
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 94
-    :cond_10
-    goto :goto_2a
+    .line 103
+    :cond_1
+    goto :goto_0
 
-    .line 92
-    :catchall_11
+    .line 101
+    :catchall_0
     move-exception p1
 
-    .line 93
+    .line 102
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -83,7 +93,19 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 95
-    :goto_2a
+    .line 104
+    :goto_0
+    return-void
+.end method
+
+.method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+    .locals 1
+
+    .line 91
+    iget-object v0, p0, Lcom/vivo/camera/unlock/WatermarkHook$1;->val$seasonal:Lcom/vivo/camera/unlock/SeasonalWatermarks;
+
+    invoke-virtual {v0, p1}, Lcom/vivo/camera/unlock/SeasonalWatermarks;->enterRestore(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
+
+    .line 92
     return-void
 .end method

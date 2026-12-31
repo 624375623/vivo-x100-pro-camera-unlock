@@ -11,6 +11,7 @@
 .field public backPortraitFlash:Z
 .field public batchTimeValue:I
 .field public blurCoverAnimation:Z
+.field public cameraSense:Z
 .field public colorMergeStyle:Z
 .field public debugLog:Z
 .field public engineeringMode:Z
@@ -57,6 +58,7 @@
 .field public movieBlur4k:Z
 .field public movieLutExt:Z
 .field public movieLutImport:Z
+.field public nativePalette:Z
 .field public final overrides:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -200,6 +202,8 @@
     iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z
     .line 69
     iput-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->portraitHidden:Z
+    iput-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    iput-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
     .line 70
     iput-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAppHidden:Z
     .line 71
@@ -693,6 +697,26 @@
     move-result-object v0
     iput-object v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkModel:Ljava/lang/String;
     :cond_wm_model
+    const-string v0, "nativePalette"
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :cond_native_palette
+    const-string v0, "nativePalette"
+    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v0
+    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    :cond_native_palette
+    const-string v0, "cameraSense"
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :cond_camera_sense
+    const-string v0, "cameraSense"
+    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v0
+    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+    :cond_camera_sense
     const-string v0, "props"
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
     move-result-object p1
@@ -721,515 +745,468 @@
 .end method
 .method private static applyPrefs(Lcom/vivo/camera/unlock/UnlockConfig;Landroid/content/SharedPreferences;)Z
     .locals 4
-    .line 133
-    const-string v0, "video_pro"
-    invoke-interface {p1, v0}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    const/4 v2, 0x1
-    if-eqz v1, :cond_0
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->videoPro:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->videoPro:Z
-    move v0, v2
-    goto :goto_0
-    :cond_0
     const/4 v0, 0x0
-    .line 134
-    :goto_0
+    const/4 v2, 0x1
+    const-string v1, "video_pro"
+    invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    move-result v3
+    if-eqz v3, :cond_video_pro
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->videoPro:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->videoPro:Z
+    move v0, v2
+:cond_video_pro
     const-string v1, "log_mode"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_1
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->logMode:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->logMode:Z
+    if-eqz v3, :cond_log_mode
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->logMode:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->logMode:Z
     move v0, v2
-    .line 135
-    :cond_1
+:cond_log_mode
     const-string v1, "humanities"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_2
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanities:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanities:Z
+    if-eqz v3, :cond_humanities
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanities:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanities:Z
     move v0, v2
-    .line 136
-    :cond_2
+:cond_humanities
     const-string v1, "humanities_film_style"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_3
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanitiesFilmStyle:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanitiesFilmStyle:Z
+    if-eqz v3, :cond_humanities_film_style
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanitiesFilmStyle:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->humanitiesFilmStyle:Z
     move v0, v2
-    .line 137
-    :cond_3
+:cond_humanities_film_style
     const-string v1, "super_panorama"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_4
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->superPanorama:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->superPanorama:Z
+    if-eqz v3, :cond_super_panorama
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->superPanorama:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->superPanorama:Z
     move v0, v2
-    .line 138
-    :cond_4
+:cond_super_panorama
     const-string v1, "photo_classic_movie"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_5
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->photoClassicMovie:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->photoClassicMovie:Z
+    if-eqz v3, :cond_photo_classic_movie
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->photoClassicMovie:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->photoClassicMovie:Z
     move v0, v2
-    .line 139
-    :cond_5
+:cond_photo_classic_movie
     const-string v1, "x300_filters"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_6
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->x300Filters:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->x300Filters:Z
+    if-eqz v3, :cond_x300_filters
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->x300Filters:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->x300Filters:Z
     move v0, v2
-    .line 140
-    :cond_6
+:cond_x300_filters
     const-string v1, "livephoto_all_zoom"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_7
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoAllZoom:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoAllZoom:Z
+    if-eqz v3, :cond_livephoto_all_zoom
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoAllZoom:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoAllZoom:Z
     move v0, v2
-    .line 141
-    :cond_7
+:cond_livephoto_all_zoom
     const-string v1, "livephoto_in_photo"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_8
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoInPhoto:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoInPhoto:Z
+    if-eqz v3, :cond_livephoto_in_photo
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoInPhoto:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoInPhoto:Z
     move v0, v2
-    .line 142
-    :cond_8
+:cond_livephoto_in_photo
     const-string v1, "wheel_zoom"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_9
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->wheelZoom:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->wheelZoom:Z
+    if-eqz v3, :cond_wheel_zoom
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->wheelZoom:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->wheelZoom:Z
     move v0, v2
-    .line 143
-    :cond_9
+:cond_wheel_zoom
     const-string v1, "livephoto_filter"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_a
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoFilter:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoFilter:Z
+    if-eqz v3, :cond_livephoto_filter
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoFilter:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoFilter:Z
     move v0, v2
-    .line 144
-    :cond_a
+:cond_livephoto_filter
     const-string v1, "back_portrait_flash"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_b
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->backPortraitFlash:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->backPortraitFlash:Z
+    if-eqz v3, :cond_back_portrait_flash
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->backPortraitFlash:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->backPortraitFlash:Z
     move v0, v2
-    .line 145
-    :cond_b
+:cond_back_portrait_flash
     const-string v1, "movie_lut_ext"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_c
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieLutExt:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieLutExt:Z
+    if-eqz v3, :cond_movie_lut_ext
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieLutExt:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieLutExt:Z
     move v0, v2
-    .line 146
-    :cond_c
+:cond_movie_lut_ext
     const-string v1, "movie_blur_4k"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_d
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieBlur4k:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieBlur4k:Z
+    if-eqz v3, :cond_movie_blur_4k
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieBlur4k:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->movieBlur4k:Z
     move v0, v2
-    .line 147
-    :cond_d
+:cond_movie_blur_4k
     const-string v1, "force_4k_lut"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_e
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k:Z
+    if-eqz v3, :cond_force_4k_lut
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k:Z
     move v0, v2
-    .line 148
-    :cond_e
+:cond_force_4k_lut
     const-string v1, "force_4k120"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_f
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k120:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k120:Z
+    if-eqz v3, :cond_force_4k120
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k120:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k120:Z
     move v0, v2
-    .line 149
-    :cond_f
+:cond_force_4k120
     const-string v1, "force_4k60_lut"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_10
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k60lut:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k60lut:Z
+    if-eqz v3, :cond_force_4k60_lut
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k60lut:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->force4k60lut:Z
     move v0, v2
-    .line 150
-    :cond_10
+:cond_force_4k60_lut
     const-string v1, "log_30_lut"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_11
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->log30lut:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->log30lut:Z
+    if-eqz v3, :cond_log_30_lut
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->log30lut:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->log30lut:Z
     move v0, v2
-    .line 151
-    :cond_11
+:cond_log_30_lut
     const-string v1, "force_zoom_4k60"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_12
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceZoom4k60:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceZoom4k60:Z
+    if-eqz v3, :cond_force_zoom_4k60
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceZoom4k60:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceZoom4k60:Z
     move v0, v2
-    .line 152
-    :cond_12
+:cond_force_zoom_4k60
     const-string v1, "color_merge_style"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_13
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->colorMergeStyle:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->colorMergeStyle:Z
+    if-eqz v3, :cond_color_merge_style
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->colorMergeStyle:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->colorMergeStyle:Z
     move v0, v2
-    .line 153
-    :cond_13
+:cond_color_merge_style
     const-string v1, "livephoto_video_p3"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_14
-    iget-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoVideoP3:Z
-    invoke-interface {p1, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoVideoP3:Z
+    if-eqz v3, :cond_livephoto_video_p3
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoVideoP3:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->livePhotoVideoP3:Z
     move v0, v2
-    .line 154
-    :cond_14
+:cond_livephoto_video_p3
     const-string v1, "xdr_full_scene"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_15
-    const-string v0, "xdr_full_scene"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->xdrFullScene:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->xdrFullScene:Z
+    move-result v3
+    if-eqz v3, :cond_xdr_full_scene
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->xdrFullScene:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->xdrFullScene:Z
     move v0, v2
-    .line 155
-    :cond_15
+:cond_xdr_full_scene
     const-string v1, "motion_track_4k60"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_16
-    const-string v0, "motion_track_4k60"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->motionTrack4k60:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->motionTrack4k60:Z
+    move-result v3
+    if-eqz v3, :cond_motion_track_4k60
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->motionTrack4k60:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->motionTrack4k60:Z
     move v0, v2
-    .line 156
-    :cond_16
+:cond_motion_track_4k60
     const-string v1, "minivlog_ai"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_17
-    const-string v0, "minivlog_ai"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->miniVlogAI:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->miniVlogAI:Z
+    move-result v3
+    if-eqz v3, :cond_minivlog_ai
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->miniVlogAI:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->miniVlogAI:Z
     move v0, v2
-    .line 157
-    :cond_17
+:cond_minivlog_ai
     const-string v1, "blur_cover_animation"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_18
-    const-string v0, "blur_cover_animation"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->blurCoverAnimation:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->blurCoverAnimation:Z
+    move-result v3
+    if-eqz v3, :cond_blur_cover_animation
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->blurCoverAnimation:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->blurCoverAnimation:Z
     move v0, v2
-    .line 158
-    :cond_18
+:cond_blur_cover_animation
     const-string v1, "low_battery_flash_v2"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_19
-    const-string v0, "low_battery_flash_v2"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->lowBatteryFlashV2:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->lowBatteryFlashV2:Z
+    move-result v3
+    if-eqz v3, :cond_low_battery_flash_v2
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->lowBatteryFlashV2:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->lowBatteryFlashV2:Z
     move v0, v2
-    .line 159
-    :cond_19
+:cond_low_battery_flash_v2
     const-string v1, "force_polaroid"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1a
-    const-string v0, "force_polaroid"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forcePolaroid:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forcePolaroid:Z
+    move-result v3
+    if-eqz v3, :cond_force_polaroid
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forcePolaroid:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forcePolaroid:Z
     move v0, v2
-    .line 160
-    :cond_1a
+:cond_force_polaroid
     const-string v1, "live_4k60"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1b
-    const-string v0, "live_4k60"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->live4k60:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->live4k60:Z
+    move-result v3
+    if-eqz v3, :cond_live_4k60
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->live4k60:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->live4k60:Z
     move v0, v2
-    .line 161
-    :cond_1b
+:cond_live_4k60
     const-string v1, "front_algo_off"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1c
-    const-string v0, "front_algo_off"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->frontAlgoOff:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->frontAlgoOff:Z
+    move-result v3
+    if-eqz v3, :cond_front_algo_off
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->frontAlgoOff:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->frontAlgoOff:Z
     move v0, v2
-    .line 162
-    :cond_1c
+:cond_front_algo_off
     const-string v1, "ai_200mp"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1d
-    const-string v0, "ai_200mp"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->ai200mp:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->ai200mp:Z
+    move-result v3
+    if-eqz v3, :cond_ai_200mp
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->ai200mp:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->ai200mp:Z
     move v0, v2
-    .line 163
-    :cond_1d
+:cond_ai_200mp
     const-string v1, "debug_log"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1e
-    const-string v0, "debug_log"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z
+    move-result v3
+    if-eqz v3, :cond_debug_log
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z
     move v0, v2
-    .line 164
-    :cond_1e
+:cond_debug_log
     const-string v1, "portrait_hidden"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_1f
-    const-string v0, "portrait_hidden"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->portraitHidden:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->portraitHidden:Z
+    move-result v3
+    if-eqz v3, :cond_portrait_hidden
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->portraitHidden:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->portraitHidden:Z
     move v0, v2
-    .line 165
-    :cond_1f
+:cond_portrait_hidden
     const-string v1, "sys_app_hidden"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_20
-    const-string v0, "sys_app_hidden"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAppHidden:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAppHidden:Z
+    move-result v3
+    if-eqz v3, :cond_sys_app_hidden
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAppHidden:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAppHidden:Z
     move v0, v2
-    .line 166
-    :cond_20
+:cond_sys_app_hidden
     const-string v1, "sys_spatial"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_21
-    const-string v0, "sys_spatial"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSpatial:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSpatial:Z
+    move-result v3
+    if-eqz v3, :cond_sys_spatial
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSpatial:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSpatial:Z
     move v0, v2
-    .line 167
-    :cond_21
+:cond_sys_spatial
     const-string v1, "sys_holo"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_22
-    const-string v0, "sys_holo"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysHolo:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysHolo:Z
+    move-result v3
+    if-eqz v3, :cond_sys_holo
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysHolo:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysHolo:Z
     move v0, v2
-    .line 168
-    :cond_22
+:cond_sys_holo
     const-string v1, "sys_audioext"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_23
-    const-string v0, "sys_audioext"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAudioExt:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAudioExt:Z
+    move-result v3
+    if-eqz v3, :cond_sys_audioext
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAudioExt:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysAudioExt:Z
     move v0, v2
-    .line 169
-    :cond_23
+:cond_sys_audioext
     const-string v1, "sys_sla"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_24
-    const-string v0, "sys_sla"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSla:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSla:Z
+    move-result v3
+    if-eqz v3, :cond_sys_sla
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSla:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysSla:Z
     move v0, v2
-    .line 170
-    :cond_24
+:cond_sys_sla
     const-string v1, "sys_artpp"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_25
-    const-string v0, "sys_artpp"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysArtpp:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysArtpp:Z
+    move-result v3
+    if-eqz v3, :cond_sys_artpp
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysArtpp:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->sysArtpp:Z
     move v0, v2
-    .line 171
-    :cond_25
+:cond_sys_artpp
     const-string v1, "spoof_model"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_26
-    const-string v0, "spoof_model"
-    iget-object v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->spoofModel:Ljava/lang/String;
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    move-result-object v0
-    iput-object v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->spoofModel:Ljava/lang/String;
+    move-result v3
+    if-eqz v3, :cond_spoof_model
+    iget-object v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->spoofModel:Ljava/lang/String;
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    iput-object v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->spoofModel:Ljava/lang/String;
     move v0, v2
-    .line 172
-    :cond_26
+:cond_spoof_model
     const-string v1, "watermark_all"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_wm_pref_all
-    const-string v1, "watermark_all"
+    if-eqz v3, :cond_watermark_all
     iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkAll:Z
     invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
     move-result v3
     iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkAll:Z
     move v0, v2
-    :cond_wm_pref_all
+:cond_watermark_all
     const-string v1, "watermark_model"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
     move-result v3
-    if-eqz v3, :cond_wm_pref_model
-    const-string v1, "watermark_model"
+    if-eqz v3, :cond_watermark_model
     iget-object v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkModel:Ljava/lang/String;
     invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
     iput-object v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkModel:Ljava/lang/String;
     move v0, v2
-    :cond_wm_pref_model
+:cond_watermark_model
     const-string v1, "force_cn"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_27
-    const-string v0, "force_cn"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceCN:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceCN:Z
+    move-result v3
+    if-eqz v3, :cond_force_cn
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceCN:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->forceCN:Z
     move v0, v2
-    .line 173
-    :cond_27
+:cond_force_cn
     const-string v1, "engineering"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_28
-    const-string v0, "engineering"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->engineeringMode:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result v0
-    iput-boolean v0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->engineeringMode:Z
+    move-result v3
+    if-eqz v3, :cond_engineering
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->engineeringMode:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->engineeringMode:Z
     move v0, v2
-    .line 174
-    :cond_28
+:cond_engineering
     const-string v1, "fake_batch"
     invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-    move-result v1
-    if-eqz v1, :cond_29
-    const-string v0, "fake_batch"
-    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->fakeBatchTime:Z
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-    move-result p1
-    iput-boolean p1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->fakeBatchTime:Z
+    move-result v3
+    if-eqz v3, :cond_fake_batch
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->fakeBatchTime:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->fakeBatchTime:Z
     move v0, v2
-    :cond_29
+:cond_fake_batch
+    const-string v1, "native_palette"
+    invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    move-result v3
+    if-eqz v3, :cond_native_palette
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    move v0, v2
+:cond_native_palette
+    const-string v1, "camera_sense"
+    invoke-interface {p1, v1}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    move-result v3
+    if-eqz v3, :cond_camera_sense
+    iget-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+    invoke-interface {p1, v1, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    move-result v3
+    iput-boolean v3, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+    move v0, v2
+:cond_camera_sense
     return v0
 .end method
 .method private static hasReload()Z
@@ -1509,6 +1486,14 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     iget-object v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkModel:Ljava/lang/String;
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v1, ", nativePalette="
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v1, ", cameraSense="
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-boolean v1, p0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
     const-string v1, ", debugLog="
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     iget-boolean p0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->debugLog:Z

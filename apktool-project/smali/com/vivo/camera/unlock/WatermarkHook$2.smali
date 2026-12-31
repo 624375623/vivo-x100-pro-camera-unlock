@@ -16,9 +16,9 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .locals 0
 
-    .line 117
+    .line 127
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
 
     return-void
@@ -27,9 +27,9 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 5
+    .locals 3
 
-    .line 120
+    .line 130
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -44,7 +44,7 @@
 
     array-length v1, v1
 
-    if-lez v1, :cond_16
+    if-lez v1, :cond_0
 
     iget-object v1, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
 
@@ -52,12 +52,12 @@
 
     aget-object v1, v1, v2
 
-    goto :goto_18
+    goto :goto_0
 
-    :cond_16
+    :cond_0
     const-string v1, "?"
 
-    :goto_18
+    :goto_0
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -70,11 +70,11 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 121
+    .line 131
     sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
 
-    .line 122
+    .line 132
     return-void
 .end method

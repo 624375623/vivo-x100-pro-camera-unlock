@@ -12,7 +12,7 @@
 
 .field private static sCl:Ljava/lang/ClassLoader;
 
-.field private static sClone:Ljava/lang/reflect/Method;
+.field private static sCopyTemplate:Ljava/lang/reflect/Method;
 
 .field private static sEnabled:Z
 
@@ -60,7 +60,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 3
+    .locals 11
 
     .line 32
     const-string v0, ""
@@ -78,69 +78,29 @@
     sput-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sThemeCache:Ljava/util/HashMap;
 
     .line 38
-    const/16 v0, 0xa
+    const-string v9, "watermark_ppmt_item_image_sandcastles.webp"
 
-    new-array v0, v0, [Ljava/lang/String;
+    const-string v10, "watermark_ppmt_item_image_night.webp"
 
-    const/4 v1, 0x0
-
-    const-string v2, "watermark_sanrio_item_image_family.webp"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x1
+    const-string v1, "watermark_sanrio_item_image_family.webp"
 
     const-string v2, "watermark_sanrio_item_image_hello_kitty.webp"
 
-    aput-object v2, v0, v1
+    const-string v3, "watermark_sanrio_item_image_melody.webp"
 
-    const/4 v1, 0x2
+    const-string v4, "watermark_sanrio_item_image_kuromi.webp"
 
-    const-string v2, "watermark_sanrio_item_image_melody.webp"
+    const-string v5, "watermark_sanrio_item_image_big_eared_dog.webp"
 
-    aput-object v2, v0, v1
+    const-string v6, "watermark_sanrio_item_image_pudding_dog.webp"
 
-    const/4 v1, 0x3
+    const-string v7, "watermark_ppmt_item_image_wonderworld.webp"
 
-    const-string v2, "watermark_sanrio_item_image_kuromi.webp"
+    const-string v8, "watermark_ppmt_item_image_clouds.webp"
 
-    aput-object v2, v0, v1
+    filled-new-array/range {v1 .. v10}, [Ljava/lang/String;
 
-    const/4 v1, 0x4
-
-    const-string v2, "watermark_sanrio_item_image_big_eared_dog.webp"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x5
-
-    const-string v2, "watermark_sanrio_item_image_pudding_dog.webp"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x6
-
-    const-string v2, "watermark_ppmt_item_image_wonderworld.webp"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x7
-
-    const-string v2, "watermark_ppmt_item_image_clouds.webp"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x8
-
-    const-string v2, "watermark_ppmt_item_image_sandcastles.webp"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x9
-
-    const-string v2, "watermark_ppmt_item_image_night.webp"
-
-    aput-object v2, v0, v1
+    move-result-object v0
 
     sput-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->THEME_ASSETS:[Ljava/lang/String;
 
@@ -148,7 +108,7 @@
 .end method
 
 .method private constructor <init>()V
-    .registers 1
+    .locals 0
 
     .line 61
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -157,7 +117,7 @@
 .end method
 
 .method static synthetic access$000(Ljava/lang/Object;)V
-    .registers 1
+    .locals 0
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -171,7 +131,7 @@
 .end method
 
 .method static synthetic access$100([Ljava/lang/String;)[Ljava/lang/String;
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->mergeWithPool([Ljava/lang/String;)[Ljava/lang/String;
@@ -182,7 +142,7 @@
 .end method
 
 .method static synthetic access$200(Ljava/lang/String;)I
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->themeSentinelFor(Ljava/lang/String;)I
@@ -193,7 +153,7 @@
 .end method
 
 .method static synthetic access$300()Z
-    .registers 1
+    .locals 1
 
     .line 20
     sget-boolean v0, Lcom/vivo/camera/unlock/WatermarkHook;->sFallbackLogged:Z
@@ -202,7 +162,7 @@
 .end method
 
 .method static synthetic access$302(Z)Z
-    .registers 1
+    .locals 0
 
     .line 20
     sput-boolean p0, Lcom/vivo/camera/unlock/WatermarkHook;->sFallbackLogged:Z
@@ -211,7 +171,7 @@
 .end method
 
 .method static synthetic access$400(Landroid/content/Context;)I
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->fallbackDrawable(Landroid/content/Context;)I
@@ -222,7 +182,7 @@
 .end method
 
 .method static synthetic access$500(I)Z
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->isThemeId(I)Z
@@ -233,7 +193,7 @@
 .end method
 
 .method static synthetic access$600(Landroid/content/Context;I)[B
-    .registers 2
+    .locals 0
 
     .line 20
     invoke-static {p0, p1}, Lcom/vivo/camera/unlock/WatermarkHook;->buildThemeBytes(Landroid/content/Context;I)[B
@@ -244,7 +204,7 @@
 .end method
 
 .method static synthetic access$700(I)[I
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->themeSize(I)[I
@@ -255,7 +215,7 @@
 .end method
 
 .method static synthetic access$800(Ljava/lang/String;)I
-    .registers 1
+    .locals 0
 
     .line 20
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->themeSentinelForPath(Ljava/lang/String;)I
@@ -266,7 +226,7 @@
 .end method
 
 .method private static buildThemeBytes(Landroid/content/Context;I)[B
-    .registers 32
+    .locals 30
 
     .line 357
     sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sThemeCache:Ljava/util/HashMap;
@@ -274,7 +234,7 @@
     monitor-enter v1
 
     .line 358
-    :try_start_3
+    :try_start_0
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sThemeCache:Ljava/util/HashMap;
 
     invoke-static/range {p1 .. p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -288,17 +248,17 @@
     check-cast v0, [B
 
     .line 359
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_0
 
     monitor-exit v1
 
     return-object v0
 
     .line 360
-    :cond_13
+    :cond_0
     monitor-exit v1
-    :try_end_14
-    .catchall {:try_start_3 .. :try_end_14} :catchall_2b3
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_c
 
     .line 361
     shr-int/lit8 v0, p1, 0x4
@@ -311,18 +271,18 @@
     .line 363
     const/4 v2, 0x0
 
-    if-ltz v0, :cond_2b1
+    if-ltz v0, :cond_18
 
     sget-object v3, Lcom/vivo/camera/unlock/WatermarkHook;->THEME_ASSETS:[Ljava/lang/String;
 
     array-length v3, v3
 
-    if-lt v0, v3, :cond_24
+    if-lt v0, v3, :cond_1
 
-    goto/16 :goto_2b1
+    goto/16 :goto_12
 
     .line 364
-    :cond_24
+    :cond_1
     invoke-static {v1}, Lcom/vivo/camera/unlock/WatermarkHook;->themeSize(I)[I
 
     move-result-object v3
@@ -340,7 +300,7 @@
     nop
 
     .line 368
-    :try_start_2f
+    :try_start_1
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -368,14 +328,14 @@
     invoke-static {v8, v7}, Lcom/vivo/camera/unlock/WatermarkHook;->openThemeAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v7
-    :try_end_4c
-    .catchall {:try_start_2f .. :try_end_4c} :catchall_283
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_8
 
     .line 369
-    if-nez v7, :cond_82
+    if-nez v7, :cond_3
 
     .line 370
-    :try_start_4e
+    :try_start_2
     const-string v1, "VivoCamUnlock"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -413,69 +373,69 @@
     move-result-object v0
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_76
-    .catchall {:try_start_4e .. :try_end_76} :catchall_7f
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
     .line 371
     nop
 
     .line 451
-    if-eqz v7, :cond_7e
+    if-eqz v7, :cond_2
 
-    :try_start_79
+    :try_start_3
     invoke-virtual {v7}, Ljava/io/InputStream;->close()V
-    :try_end_7c
-    .catchall {:try_start_79 .. :try_end_7c} :catchall_7d
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    goto :goto_7e
+    goto :goto_0
 
-    :catchall_7d
+    :catchall_0
     move-exception v0
 
     .line 371
-    :cond_7e
-    :goto_7e
+    :cond_2
+    :goto_0
     return-object v2
 
     .line 447
-    :catchall_7f
+    :catchall_1
     move-exception v0
 
-    goto/16 :goto_285
+    goto/16 :goto_f
 
     .line 373
-    :cond_82
-    :try_start_82
+    :cond_3
+    :try_start_4
     invoke-static {v7}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
 
     move-result-object v8
-    :try_end_86
-    .catchall {:try_start_82 .. :try_end_86} :catchall_27f
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_7
 
     .line 374
-    if-nez v8, :cond_90
+    if-nez v8, :cond_5
 
     .line 451
-    if-eqz v7, :cond_8f
+    if-eqz v7, :cond_4
 
-    :try_start_8a
+    :try_start_5
     invoke-virtual {v7}, Ljava/io/InputStream;->close()V
-    :try_end_8d
-    .catchall {:try_start_8a .. :try_end_8d} :catchall_8e
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
-    goto :goto_8f
+    goto :goto_1
 
-    :catchall_8e
+    :catchall_2
     move-exception v0
 
     .line 374
-    :cond_8f
-    :goto_8f
+    :cond_4
+    :goto_1
     return-object v2
 
     .line 375
-    :cond_90
-    :try_start_90
+    :cond_5
+    :try_start_6
     invoke-virtual {v8}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -497,58 +457,58 @@
     invoke-direct {v15, v10}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
     .line 378
-    if-le v5, v3, :cond_a7
+    if-le v5, v3, :cond_6
 
     move v11, v6
 
-    goto :goto_a8
+    goto :goto_2
 
-    :cond_a7
+    :cond_6
     move v11, v4
 
     .line 379
-    :goto_a8
-    if-eq v5, v3, :cond_b0
+    :goto_2
+    if-eq v5, v3, :cond_8
 
     const/4 v12, 0x3
 
-    if-ne v1, v12, :cond_ae
+    if-ne v1, v12, :cond_7
 
-    goto :goto_b0
+    goto :goto_3
 
-    :cond_ae
+    :cond_7
     move v12, v4
 
-    goto :goto_b1
+    goto :goto_4
 
-    :cond_b0
-    :goto_b0
+    :cond_8
+    :goto_3
     move v12, v6
 
     .line 380
-    :goto_b1
+    :goto_4
     int-to-float v14, v5
 
     const/high16 v13, 0x40400000    # 3.0f
 
     div-float v13, v14, v13
 
-    if-nez v11, :cond_be
+    if-nez v11, :cond_a
 
-    if-eqz v12, :cond_bb
+    if-eqz v12, :cond_9
 
-    goto :goto_be
+    goto :goto_5
 
-    :cond_bb
+    :cond_9
     const/high16 v11, 0x3f800000    # 1.0f
 
-    goto :goto_c1
+    goto :goto_6
 
-    :cond_be
-    :goto_be
+    :cond_a
+    :goto_5
     const v11, 0x3f333333    # 0.7f
 
-    :goto_c1
+    :goto_6
     mul-float/2addr v13, v11
 
     invoke-static {v13}, Ljava/lang/Math;->round(F)I
@@ -559,19 +519,19 @@
     mul-int/lit8 v12, v3, 0x2
 
     div-int/lit8 v13, v12, 0x5
-    :try_end_ca
-    .catchall {:try_start_90 .. :try_end_ca} :catchall_27f
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_7
 
-    if-le v11, v13, :cond_ce
+    if-le v11, v13, :cond_b
 
-    :try_start_cc
+    :try_start_7
     div-int/lit8 v11, v12, 0x5
-    :try_end_ce
-    .catchall {:try_start_cc .. :try_end_ce} :catchall_7f
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_1
 
     .line 382
-    :cond_ce
-    :try_start_ce
+    :cond_b
+    :try_start_8
     new-instance v13, Landroid/graphics/Paint;
 
     const/4 v12, 0x2
@@ -604,21 +564,21 @@
 
     const/4 v2, 0x0
 
-    :goto_e7
-    if-ge v2, v4, :cond_136
+    :goto_7
+    if-ge v2, v4, :cond_e
 
     .line 388
     const/4 v12, 0x0
 
-    :goto_ea
-    if-ge v12, v0, :cond_128
+    :goto_8
+    if-ge v12, v0, :cond_d
 
     .line 389
     invoke-virtual {v8, v12, v2}, Landroid/graphics/Bitmap;->getPixel(II)I
 
     move-result v6
-    :try_end_f0
-    .catchall {:try_start_ce .. :try_end_f0} :catchall_27f
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_7
 
     .line 390
     move/from16 v16, v4
@@ -632,16 +592,16 @@
 
     const/16 v14, 0x80
 
-    if-ge v4, v14, :cond_101
+    if-ge v4, v14, :cond_c
 
     move-object/from16 v28, v7
 
     move-object/from16 v29, v8
 
-    goto :goto_11c
+    goto :goto_9
 
     .line 392
-    :cond_101
+    :cond_c
     shr-int/lit8 v4, v6, 0x10
 
     and-int/lit16 v4, v4, 0xff
@@ -676,7 +636,7 @@
     add-long v19, v19, v6
 
     .line 388
-    :goto_11c
+    :goto_9
     add-int/lit8 v12, v12, 0x4
 
     move/from16 v4, v16
@@ -689,10 +649,10 @@
 
     const/4 v6, 0x1
 
-    goto :goto_ea
+    goto :goto_8
 
     .line 387
-    :cond_128
+    :cond_d
     move/from16 v16, v4
 
     move-object/from16 v28, v7
@@ -707,10 +667,10 @@
 
     const/16 v12, 0x8
 
-    goto :goto_e7
+    goto :goto_7
 
     .line 398
-    :cond_136
+    :cond_e
     move-object/from16 v28, v7
 
     move-object/from16 v29, v8
@@ -719,55 +679,55 @@
 
     cmp-long v2, v19, v17
 
-    if-lez v2, :cond_149
+    if-lez v2, :cond_f
 
-    :try_start_140
+    :try_start_9
     div-long v6, v21, v19
 
     long-to-int v4, v6
 
-    goto :goto_14b
+    goto :goto_a
 
     .line 447
-    :catchall_144
+    :catchall_3
     move-exception v0
 
     move-object/from16 v7, v28
 
-    goto/16 :goto_285
+    goto/16 :goto_f
 
     .line 398
-    :cond_149
+    :cond_f
     const/16 v4, 0xf4
 
     .line 399
-    :goto_14b
-    if-lez v2, :cond_151
+    :goto_a
+    if-lez v2, :cond_10
 
     div-long v6, v23, v19
 
     long-to-int v6, v6
 
-    goto :goto_153
+    goto :goto_b
 
-    :cond_151
+    :cond_10
     const/16 v6, 0xc8
 
     .line 400
-    :goto_153
-    if-lez v2, :cond_159
+    :goto_b
+    if-lez v2, :cond_11
 
     div-long v7, v25, v19
 
     long-to-int v2, v7
 
-    goto :goto_15b
+    goto :goto_c
 
-    :cond_159
+    :cond_11
     const/16 v2, 0xd2
 
     .line 401
-    :goto_15b
+    :goto_c
     rsub-int v7, v4, 0xff
 
     div-int/lit8 v7, v7, 0x6
@@ -894,11 +854,11 @@
     move-object/from16 v9, v29
 
     invoke-virtual {v8, v9, v4, v0, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
-    :try_end_1c6
-    .catchall {:try_start_140 .. :try_end_1c6} :catchall_144
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_3
 
     .line 418
-    :try_start_1c6
+    :try_start_a
     invoke-static {}, Lcom/vivo/camera/unlock/WatermarkHook;->deviceModelForFrame()Ljava/lang/String;
 
     move-result-object v0
@@ -920,7 +880,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1ed
+    if-eqz v4, :cond_12
 
     .line 420
     const/4 v4, 0x4
@@ -938,12 +898,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1ed
+    if-eqz v4, :cond_12
 
     const-string v0, "X100 Pro"
 
     .line 423
-    :cond_1ed
+    :cond_12
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1026,24 +986,24 @@
 
     cmpg-float v5, v3, v1
 
-    if-gez v5, :cond_23b
+    if-gez v5, :cond_13
 
     move v3, v1
 
     .line 434
-    :cond_23b
+    :cond_13
     int-to-float v1, v7
 
     sub-float/2addr v1, v14
 
     cmpl-float v5, v3, v1
 
-    if-lez v5, :cond_242
+    if-lez v5, :cond_14
 
     move v3, v1
 
     .line 435
-    :cond_242
+    :cond_14
     const/high16 v1, 0x40000000    # 2.0f
 
     div-float v1, v2, v1
@@ -1055,19 +1015,19 @@
     add-float/2addr v3, v14
 
     invoke-virtual {v8, v0, v1, v3, v4}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
-    :try_end_24e
-    .catchall {:try_start_1c6 .. :try_end_24e} :catchall_24f
+    :try_end_a
+    .catchall {:try_start_a .. :try_end_a} :catchall_4
 
     .line 437
-    goto :goto_250
+    goto :goto_d
 
     .line 436
-    :catchall_24f
+    :catchall_4
     move-exception v0
 
     .line 438
-    :goto_250
-    :try_start_250
+    :goto_d
+    :try_start_b
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
@@ -1094,11 +1054,11 @@
     sget-object v2, Lcom/vivo/camera/unlock/WatermarkHook;->sThemeCache:Ljava/util/HashMap;
 
     monitor-enter v2
-    :try_end_269
-    .catchall {:try_start_250 .. :try_end_269} :catchall_144
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_3
 
     .line 444
-    :try_start_269
+    :try_start_c
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sThemeCache:Ljava/util/HashMap;
 
     invoke-static/range {p1 .. p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1109,60 +1069,60 @@
 
     .line 445
     monitor-exit v2
-    :try_end_273
-    .catchall {:try_start_269 .. :try_end_273} :catchall_27c
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_6
 
     .line 446
     nop
 
     .line 451
-    if-eqz v28, :cond_27b
+    if-eqz v28, :cond_15
 
-    :try_start_276
+    :try_start_d
     invoke-virtual/range {v28 .. v28}, Ljava/io/InputStream;->close()V
-    :try_end_279
-    .catchall {:try_start_276 .. :try_end_279} :catchall_27a
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_5
 
-    goto :goto_27b
+    goto :goto_e
 
-    :catchall_27a
+    :catchall_5
     move-exception v0
 
     .line 446
-    :cond_27b
-    :goto_27b
+    :cond_15
+    :goto_e
     return-object v1
 
     .line 445
-    :catchall_27c
+    :catchall_6
     move-exception v0
 
-    :try_start_27d
+    :try_start_e
     monitor-exit v2
-    :try_end_27e
-    .catchall {:try_start_27d .. :try_end_27e} :catchall_27c
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_6
 
-    :try_start_27e
+    :try_start_f
     throw v0
-    :try_end_27f
-    .catchall {:try_start_27e .. :try_end_27f} :catchall_144
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_3
 
     .line 447
-    :catchall_27f
+    :catchall_7
     move-exception v0
 
     move-object/from16 v28, v7
 
-    goto :goto_285
+    goto :goto_f
 
-    :catchall_283
+    :catchall_8
     move-exception v0
 
     const/4 v7, 0x0
 
     .line 448
-    :goto_285
-    :try_start_285
+    :goto_f
+    :try_start_10
     const-string v1, "VivoCamUnlock"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1184,81 +1144,81 @@
     move-result-object v0
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_29d
-    .catchall {:try_start_285 .. :try_end_29d} :catchall_2a7
+    :try_end_10
+    .catchall {:try_start_10 .. :try_end_10} :catchall_a
 
     .line 449
     nop
 
     .line 451
-    if-eqz v7, :cond_2a5
+    if-eqz v7, :cond_16
 
-    :try_start_2a0
+    :try_start_11
     invoke-virtual {v7}, Ljava/io/InputStream;->close()V
-    :try_end_2a3
-    .catchall {:try_start_2a0 .. :try_end_2a3} :catchall_2a4
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_9
 
-    goto :goto_2a5
+    goto :goto_10
 
-    :catchall_2a4
+    :catchall_9
     move-exception v0
 
     .line 449
-    :cond_2a5
-    :goto_2a5
+    :cond_16
+    :goto_10
     const/4 v1, 0x0
 
     return-object v1
 
     .line 451
-    :catchall_2a7
+    :catchall_a
     move-exception v0
 
     move-object v1, v0
 
-    if-eqz v7, :cond_2b0
+    if-eqz v7, :cond_17
 
-    :try_start_2ab
+    :try_start_12
     invoke-virtual {v7}, Ljava/io/InputStream;->close()V
-    :try_end_2ae
-    .catchall {:try_start_2ab .. :try_end_2ae} :catchall_2af
+    :try_end_12
+    .catchall {:try_start_12 .. :try_end_12} :catchall_b
 
-    goto :goto_2b0
+    goto :goto_11
 
-    :catchall_2af
+    :catchall_b
     move-exception v0
 
     .line 452
-    :cond_2b0
-    :goto_2b0
+    :cond_17
+    :goto_11
     throw v1
 
     .line 363
-    :cond_2b1
-    :goto_2b1
+    :cond_18
+    :goto_12
     const/4 v1, 0x0
 
     return-object v1
 
     .line 360
-    :catchall_2b3
+    :catchall_c
     move-exception v0
 
-    :try_start_2b4
+    :try_start_13
     monitor-exit v1
-    :try_end_2b5
-    .catchall {:try_start_2b4 .. :try_end_2b5} :catchall_2b3
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_c
 
     throw v0
 .end method
 
 .method private static deviceModelForFrame()Ljava/lang/String;
-    .registers 8
+    .locals 7
 
-    .line 249
+    .line 245
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_0
 
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
@@ -1266,91 +1226,77 @@
 
     move-result v0
 
-    if-nez v0, :cond_f
+    if-nez v0, :cond_0
 
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
     return-object v0
 
-    .line 250
-    :cond_f
+    .line 246
+    :cond_0
     const-string v0, ""
 
-    .line 252
-    :try_start_11
+    .line 248
+    :try_start_0
     const-string v1, "android.os.SystemProperties"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 253
+    .line 249
     const-string v2, "get"
 
-    const/4 v3, 0x1
+    const-class v3, Ljava/lang/String;
 
-    new-array v4, v3, [Ljava/lang/Class;
+    filled-new-array {v3}, [Ljava/lang/Class;
 
-    const-class v5, Ljava/lang/String;
+    move-result-object v3
 
-    const/4 v6, 0x0
-
-    aput-object v5, v4, v6
-
-    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    .line 254
-    const/4 v2, 0x4
+    .line 250
+    const-string v2, "ro.vivo.market.name"
 
-    new-array v4, v2, [Ljava/lang/String;
+    const-string v3, "ro.product.marketname"
 
-    const-string v5, "ro.vivo.market.name"
+    const-string v4, "ro.vivo.product.model"
 
-    aput-object v5, v4, v6
+    const-string v5, "ro.product.model"
 
-    const-string v5, "ro.product.marketname"
+    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
 
-    aput-object v5, v4, v3
+    move-result-object v2
 
-    const-string v3, "ro.vivo.product.model"
+    .line 251
+    const/4 v3, 0x0
 
-    const/4 v5, 0x2
+    :goto_0
+    const/4 v4, 0x4
 
-    aput-object v3, v4, v5
+    if-ge v3, v4, :cond_4
 
-    const-string v3, "ro.product.model"
+    aget-object v4, v2, v3
 
-    const/4 v5, 0x3
+    .line 252
+    filled-new-array {v4}, [Ljava/lang/Object;
 
-    aput-object v3, v4, v5
-
-    .line 255
-    nop
-
-    :goto_3b
-    if-ge v6, v2, :cond_86
-
-    aget-object v3, v4, v6
-
-    .line 256
-    filled-new-array {v3}, [Ljava/lang/Object;
-
-    move-result-object v3
+    move-result-object v4
 
     const/4 v5, 0x0
 
-    invoke-virtual {v1, v5, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v5, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v4
 
-    .line 257
-    instance-of v5, v3, Ljava/lang/String;
+    .line 253
+    instance-of v5, v4, Ljava/lang/String;
 
-    if-eqz v5, :cond_83
+    if-eqz v5, :cond_3
 
-    move-object v5, v3
+    move-object v5, v4
 
     check-cast v5, Ljava/lang/String;
 
@@ -1362,133 +1308,133 @@
 
     move-result v5
 
-    if-nez v5, :cond_83
+    if-nez v5, :cond_3
 
-    .line 258
-    check-cast v3, Ljava/lang/String;
+    .line 254
+    check-cast v4, Ljava/lang/String;
 
-    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
+
+    .line 255
+    invoke-virtual {v4}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "vivo"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_2
+
+    invoke-virtual {v4}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "x100"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    goto :goto_1
 
     .line 259
-    invoke-virtual {v3}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v5
-
-    const-string v7, "vivo"
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_80
-
-    invoke-virtual {v3}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v5
-
-    const-string v7, "x100"
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_78
-
-    goto :goto_80
-
-    .line 263
-    :cond_78
+    :cond_1
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v5
-    :try_end_7c
-    .catchall {:try_start_11 .. :try_end_7c} :catchall_87
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    if-eqz v5, :cond_83
+    if-eqz v5, :cond_3
 
-    move-object v0, v3
+    move-object v0, v4
 
-    goto :goto_83
+    goto :goto_2
 
-    .line 260
-    :cond_80
-    :goto_80
+    .line 256
+    :cond_2
+    :goto_1
     nop
 
-    .line 261
-    move-object v0, v3
+    .line 257
+    move-object v0, v4
 
-    goto :goto_86
+    goto :goto_3
 
-    .line 255
-    :cond_83
-    :goto_83
-    add-int/lit8 v6, v6, 0x1
+    .line 251
+    :cond_3
+    :goto_2
+    add-int/lit8 v3, v3, 0x1
 
-    goto :goto_3b
+    goto :goto_0
 
-    .line 267
-    :cond_86
-    :goto_86
-    goto :goto_88
+    .line 263
+    :cond_4
+    :goto_3
+    goto :goto_4
 
-    .line 266
-    :catchall_87
+    .line 262
+    :catchall_0
     move-exception v1
 
-    .line 268
-    :goto_88
+    .line 264
+    :goto_4
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_97
+    if-eqz v1, :cond_6
 
     sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
-    if-nez v0, :cond_95
+    if-nez v0, :cond_5
 
     const-string v0, "X100 Pro"
 
-    goto :goto_97
+    goto :goto_5
 
-    :cond_95
+    :cond_5
     sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
-    .line 269
-    :cond_97
-    :goto_97
+    .line 265
+    :cond_6
+    :goto_5
     return-object v0
 .end method
 
 .method private static enrichCoreMap(Ljava/lang/Object;)V
-    .registers 11
+    .locals 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 675
+    .line 682
     invoke-static {}, Lcom/vivo/camera/unlock/WatermarkHook;->poolMap()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 676
-    if-eqz v0, :cond_107
+    .line 683
+    if-eqz v0, :cond_c
 
     invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_e
+    if-eqz v1, :cond_0
 
-    goto/16 :goto_107
+    goto/16 :goto_3
 
-    .line 677
-    :cond_e
+    .line 684
+    :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1499,31 +1445,31 @@
 
     move-result-object v1
 
-    .line 678
+    .line 685
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 679
+    .line 686
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 680
+    .line 687
     instance-of v1, p0, Ljava/util/Map;
 
-    if-nez v1, :cond_25
+    if-nez v1, :cond_1
 
     return-void
 
-    .line 681
-    :cond_25
+    .line 688
+    :cond_1
     check-cast p0, Ljava/util/Map;
 
-    .line 682
+    .line 689
     nop
 
-    .line 683
+    .line 690
     invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v1
@@ -1536,30 +1482,30 @@
 
     move v4, v3
 
-    .line 684
-    :goto_32
+    .line 691
+    :goto_0
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_54
+    if-eqz v5, :cond_4
 
-    .line 685
+    .line 692
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Ljava/util/Map$Entry;
 
-    .line 686
+    .line 693
     invoke-interface {v5}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v5
 
-    .line 687
+    .line 694
     instance-of v6, v5, Ljava/lang/String;
 
-    if-eqz v6, :cond_4e
+    if-eqz v6, :cond_2
 
     check-cast v5, Ljava/lang/String;
 
@@ -1567,27 +1513,27 @@
 
     move-result v5
 
-    if-nez v5, :cond_53
+    if-nez v5, :cond_3
 
-    .line 688
-    :cond_4e
+    .line 695
+    :cond_2
     invoke-interface {v1}, Ljava/util/Iterator;->remove()V
 
-    .line 689
+    .line 696
     add-int/lit8 v4, v4, 0x1
 
-    .line 691
-    :cond_53
-    goto :goto_32
+    .line 698
+    :cond_3
+    goto :goto_0
 
-    .line 692
-    :cond_54
+    .line 699
+    :cond_4
     nop
 
-    .line 693
+    .line 700
     nop
 
-    .line 694
+    .line 701
     invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v0
@@ -1598,38 +1544,38 @@
 
     move v1, v3
 
-    move v5, v1
-
-    :cond_60
-    :goto_60
+    :cond_5
+    :goto_1
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v6
+    move-result v5
 
-    if-eqz v6, :cond_c2
+    const-string v6, "VivoCamUnlock"
+
+    if-eqz v5, :cond_9
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v5
 
-    check-cast v6, Ljava/util/Map$Entry;
+    check-cast v5, Ljava/util/Map$Entry;
 
-    .line 695
-    invoke-interface {v6}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    .line 702
+    invoke-interface {v5}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v7
 
-    .line 696
-    invoke-interface {v6}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    .line 703
+    invoke-interface {v5}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v5
 
-    .line 697
+    .line 704
     instance-of v8, v7, Ljava/lang/String;
 
-    if-eqz v8, :cond_60
+    if-eqz v8, :cond_5
 
-    if-eqz v6, :cond_60
+    if-eqz v5, :cond_5
 
     check-cast v7, Ljava/lang/String;
 
@@ -1637,73 +1583,111 @@
 
     move-result v8
 
-    if-nez v8, :cond_83
+    if-nez v8, :cond_6
 
-    goto :goto_60
+    goto :goto_1
 
-    .line 698
-    :cond_83
+    .line 705
+    :cond_6
     nop
 
-    .line 699
-    invoke-static {v6}, Lcom/vivo/camera/unlock/WatermarkHook;->initTemplateMethods(Ljava/lang/Object;)V
+    .line 706
+    invoke-static {v5}, Lcom/vivo/camera/unlock/WatermarkHook;->initTemplateMethods(Ljava/lang/Object;)V
 
-    .line 700
+    .line 707
     invoke-interface {p0, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    .line 708
+    if-nez v5, :cond_8
+
+    .line 711
+    :try_start_0
+    sget-object v5, Lcom/vivo/camera/unlock/WatermarkHook;->sCopyTemplate:Ljava/lang/reflect/Method;
+
+    filled-new-array {v7}, [Ljava/lang/Object;
 
     move-result-object v8
 
-    .line 701
-    if-nez v8, :cond_b4
+    const/4 v9, 0x0
 
-    .line 702
-    sget-object v8, Lcom/vivo/camera/unlock/WatermarkHook;->sClone:Ljava/lang/reflect/Method;
+    invoke-virtual {v5, v9, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    new-array v9, v3, [Ljava/lang/Object;
+    move-result-object v5
+    :try_end_0
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-virtual {v8, v6, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    .line 715
+    nop
 
-    move-result-object v6
+    .line 716
+    if-nez v5, :cond_7
 
-    .line 703
-    if-nez v6, :cond_98
+    goto :goto_1
 
-    goto :goto_60
+    .line 717
+    :cond_7
+    sget-object v6, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
 
-    .line 704
-    :cond_98
-    sget-object v8, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
+    sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    sget-object v9, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    filled-new-array {v8}, [Ljava/lang/Object;
 
-    filled-new-array {v9}, [Ljava/lang/Object;
+    move-result-object v8
 
-    move-result-object v9
+    invoke-virtual {v6, v5, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v8, v6, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    .line 718
+    sget-object v6, Lcom/vivo/camera/unlock/WatermarkHook;->sSetSelected:Ljava/lang/reflect/Method;
 
-    .line 705
-    sget-object v8, Lcom/vivo/camera/unlock/WatermarkHook;->sSetSelected:Ljava/lang/reflect/Method;
+    sget-object v8, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
-    sget-object v9, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+    filled-new-array {v8}, [Ljava/lang/Object;
 
-    filled-new-array {v9}, [Ljava/lang/Object;
+    move-result-object v8
 
-    move-result-object v9
+    invoke-virtual {v6, v5, v8}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v8, v6, v9}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    .line 719
+    invoke-interface {p0, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 706
-    invoke-interface {p0, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .line 720
+    add-int/lit8 v3, v3, 0x1
 
-    .line 707
-    add-int/lit8 v1, v1, 0x1
+    .line 721
+    goto :goto_2
 
-    .line 708
-    goto :goto_c1
+    .line 712
+    :catch_0
+    move-exception v5
 
-    .line 709
-    :cond_b4
+    .line 713
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "watermark template skipped "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v6, v7, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 714
+    goto :goto_1
+
+    .line 722
+    :cond_8
     sget-object v6, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
 
     sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -1712,30 +1696,30 @@
 
     move-result-object v7
 
-    invoke-virtual {v6, v8, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v5, v7}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 710
-    add-int/lit8 v5, v5, 0x1
+    .line 723
+    add-int/lit8 v1, v1, 0x1
 
-    .line 712
-    :goto_c1
-    goto :goto_60
+    .line 725
+    :goto_2
+    goto :goto_1
 
-    .line 713
-    :cond_c2
+    .line 726
+    :cond_9
     sget-boolean v0, Lcom/vivo/camera/unlock/WatermarkHook;->sInjectLogged:Z
 
-    if-eqz v0, :cond_ca
+    if-eqz v0, :cond_a
 
-    if-gtz v1, :cond_ca
+    if-gtz v3, :cond_a
 
-    if-lez v4, :cond_106
+    if-lez v4, :cond_b
 
-    .line 714
-    :cond_ca
+    .line 727
+    :cond_a
     sput-boolean v2, Lcom/vivo/camera/unlock/WatermarkHook;->sInjectLogged:Z
 
-    .line 715
+    .line 728
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1746,13 +1730,13 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, " removed="
+    const-string v2, " removed="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -1760,13 +1744,13 @@
 
     move-result-object v0
 
-    const-string v1, " shown="
+    const-string v2, " shown="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -1776,7 +1760,7 @@
 
     move-result-object v0
 
-    .line 716
+    .line 729
     invoke-interface {p0}, Ljava/util/Map;->size()I
 
     move-result p0
@@ -1789,45 +1773,43 @@
 
     move-result-object p0
 
-    .line 715
-    const-string v0, "VivoCamUnlock"
+    .line 728
+    invoke-static {v6, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 718
-    :cond_106
+    .line 731
+    :cond_b
     return-void
 
-    .line 676
-    :cond_107
-    :goto_107
+    .line 683
+    :cond_c
+    :goto_3
     return-void
 .end method
 
 .method private static fallbackDrawable(Landroid/content/Context;)I
-    .registers 6
+    .locals 5
 
     .line 456
     const-string v0, "drawable"
 
-    if-nez p0, :cond_6
+    if-nez p0, :cond_0
 
     const/4 p0, 0x0
 
     return p0
 
     .line 457
-    :cond_6
+    :cond_0
     sget v1, Lcom/vivo/camera/unlock/WatermarkHook;->sFallbackDrawableId:I
 
     .line 458
-    if-eqz v1, :cond_b
+    if-eqz v1, :cond_1
 
     return v1
 
     .line 460
-    :cond_b
-    :try_start_b
+    :cond_1
+    :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1843,7 +1825,7 @@
     move-result v1
 
     .line 461
-    if-nez v1, :cond_2a
+    if-nez v1, :cond_2
 
     .line 462
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -1863,45 +1845,45 @@
     move v1, p0
 
     .line 464
-    :cond_2a
-    if-eqz v1, :cond_2e
+    :cond_2
+    if-eqz v1, :cond_3
 
     sput v1, Lcom/vivo/camera/unlock/WatermarkHook;->sFallbackDrawableId:I
-    :try_end_2e
-    .catchall {:try_start_b .. :try_end_2e} :catchall_2f
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 466
-    :cond_2e
-    goto :goto_30
+    :cond_3
+    goto :goto_0
 
     .line 465
-    :catchall_2f
+    :catchall_0
     move-exception p0
 
     .line 467
-    :goto_30
+    :goto_0
     return v1
 .end method
 
 .method private static hookSupportArray(Ljava/lang/ClassLoader;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 11
+    .locals 8
 
-    .line 132
+    .line 142
     const-string v0, "."
 
     const-string v1, "VivoCamUnlock"
 
     const/4 v2, 0x0
 
-    :try_start_5
+    :try_start_0
     invoke-static {p1, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 133
+    .line 143
     nop
 
-    .line 134
+    .line 144
     invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredMethods()[Ljava/lang/reflect/Method;
 
     move-result-object p0
@@ -1910,12 +1892,12 @@
 
     move v4, v2
 
-    :goto_10
-    if-ge v2, v3, :cond_39
+    :goto_0
+    if-ge v2, v3, :cond_1
 
     aget-object v5, p0, v2
 
-    .line 135
+    .line 145
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v6
@@ -1924,41 +1906,41 @@
 
     move-result v6
 
-    if-eqz v6, :cond_36
+    if-eqz v6, :cond_0
 
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getParameterCount()I
 
     move-result v6
 
-    if-nez v6, :cond_36
+    if-nez v6, :cond_0
 
-    .line 136
+    .line 146
     invoke-virtual {v5}, Ljava/lang/reflect/Method;->getReturnType()Ljava/lang/Class;
 
     move-result-object v6
 
     const-class v7, [Ljava/lang/String;
 
-    if-ne v6, v7, :cond_36
+    if-ne v6, v7, :cond_0
 
-    .line 137
+    .line 147
     new-instance v6, Lcom/vivo/camera/unlock/WatermarkHook$3;
 
     invoke-direct {v6}, Lcom/vivo/camera/unlock/WatermarkHook$3;-><init>()V
 
     invoke-static {v5, v6}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 151
+    .line 161
     add-int/lit8 v4, v4, 0x1
 
-    .line 134
-    :cond_36
+    .line 144
+    :cond_0
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_10
+    goto :goto_0
 
-    .line 154
-    :cond_39
+    .line 164
+    :cond_1
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1996,17 +1978,17 @@
     move-result-object p0
 
     invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_61
-    .catchall {:try_start_5 .. :try_end_61} :catchall_62
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 157
-    goto :goto_8b
+    .line 167
+    goto :goto_1
 
-    .line 155
-    :catchall_62
+    .line 165
+    :catchall_0
     move-exception p0
 
-    .line 156
+    .line 166
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2045,76 +2027,107 @@
 
     invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 158
-    :goto_8b
+    .line 168
+    :goto_1
     return-void
 .end method
 
 .method private static initTemplateMethods(Ljava/lang/Object;)V
-    .registers 5
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 666
-    sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sClone:Ljava/lang/reflect/Method;
+    .line 669
+    sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sCopyTemplate:Ljava/lang/reflect/Method;
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_0
 
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_0
 
     sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sSetSelected:Ljava/lang/reflect/Method;
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_0
 
     return-void
 
-    .line 667
-    :cond_d
+    .line 670
+    :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 668
-    const-string v0, "clone"
+    .line 672
+    const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sCl:Ljava/lang/ClassLoader;
 
-    new-array v2, v1, [Ljava/lang/Class;
+    const-string v2, "om.j"
 
-    invoke-virtual {p0, v0, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-static {v2, v0, v1}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v0
 
-    sput-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sClone:Ljava/lang/reflect/Method;
+    const-class v1, Ljava/lang/String;
 
-    .line 669
-    const/4 v0, 0x1
+    filled-new-array {v1}, [Ljava/lang/Class;
 
-    new-array v2, v0, [Ljava/lang/Class;
+    move-result-object v1
 
-    sget-object v3, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    const-string v2, "p"
 
-    aput-object v3, v2, v1
+    invoke-virtual {v0, v2, v1}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    const-string v3, "setShow"
+    move-result-object v0
 
-    invoke-virtual {p0, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    sput-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sCopyTemplate:Ljava/lang/reflect/Method;
 
-    move-result-object v2
+    .line 673
+    sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sCopyTemplate:Ljava/lang/reflect/Method;
 
-    sput-object v2, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
+    invoke-virtual {v0}, Ljava/lang/reflect/Method;->getModifiers()I
 
-    .line 670
-    new-array v0, v0, [Ljava/lang/Class;
+    move-result v0
 
-    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    invoke-static {v0}, Ljava/lang/reflect/Modifier;->isStatic(I)Z
 
-    aput-object v2, v0, v1
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    sget-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sCopyTemplate:Ljava/lang/reflect/Method;
+
+    invoke-virtual {v0}, Ljava/lang/reflect/Method;->getReturnType()Ljava/lang/Class;
+
+    move-result-object v0
+
+    if-ne v0, p0, :cond_1
+
+    .line 676
+    sget-object v0, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {v0}, [Ljava/lang/Class;
+
+    move-result-object v0
+
+    const-string v1, "setShow"
+
+    invoke-virtual {p0, v1, v0}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vivo/camera/unlock/WatermarkHook;->sSetShow:Ljava/lang/reflect/Method;
+
+    .line 677
+    sget-object v0, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    filled-new-array {v0}, [Ljava/lang/Class;
+
+    move-result-object v0
 
     const-string v1, "setSelected"
 
@@ -2124,34 +2137,44 @@
 
     sput-object p0, Lcom/vivo/camera/unlock/WatermarkHook;->sSetSelected:Ljava/lang/reflect/Method;
 
-    .line 671
+    .line 678
     return-void
+
+    .line 674
+    :cond_1
+    new-instance p0, Ljava/lang/NoSuchMethodException;
+
+    const-string v0, "om.j.p(String)"
+
+    invoke-direct {p0, v0}, Ljava/lang/NoSuchMethodException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method
 
 .method public static declared-synchronized install(Ljava/lang/ClassLoader;ZLjava/lang/String;)V
-    .registers 5
+    .locals 3
 
     const-class v0, Lcom/vivo/camera/unlock/WatermarkHook;
 
     monitor-enter v0
 
     .line 64
-    :try_start_3
+    :try_start_0
     sget-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sInstalled:Z
-    :try_end_5
-    .catchall {:try_start_3 .. :try_end_5} :catchall_57
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    if-eqz v1, :cond_9
+    if-eqz v1, :cond_0
 
     monitor-exit v0
 
     return-void
 
     .line 65
-    :cond_9
+    :cond_0
     const/4 v1, 0x1
 
-    :try_start_a
+    :try_start_1
     sput-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sInstalled:Z
 
     .line 66
@@ -2161,18 +2184,18 @@
     sput-boolean p1, Lcom/vivo/camera/unlock/WatermarkHook;->sEnabled:Z
 
     .line 68
-    if-nez p2, :cond_15
+    if-nez p2, :cond_1
 
     const-string p1, ""
 
-    goto :goto_19
+    goto :goto_0
 
-    :cond_15
+    :cond_1
     invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p1
 
-    :goto_19
+    :goto_0
     sput-object p1, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
     .line 69
@@ -2182,27 +2205,39 @@
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "watermark hook install: all="
+    const-string v2, "watermark hook install: all="
 
-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
-    sget-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sEnabled:Z
+    sget-boolean v2, Lcom/vivo/camera/unlock/WatermarkHook;->sEnabled:Z
 
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    const-string v2, " modulePathReady="
+
+    invoke-virtual {p2, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    sget-object v2, Lcom/vivo/camera/unlock/WatermarkHook;->sModulePath:Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_2
+
+    goto :goto_1
+
+    :cond_2
+    const/4 v1, 0x0
+
+    :goto_1
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    const-string v1, " model="
-
-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
-
-    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
@@ -2215,34 +2250,34 @@
     .line 71
     sget-boolean p1, Lcom/vivo/camera/unlock/WatermarkHook;->sEnabled:Z
 
-    if-eqz p1, :cond_48
+    if-eqz p1, :cond_3
 
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->installUnlock(Ljava/lang/ClassLoader;)V
 
     .line 72
-    :cond_48
+    :cond_3
     sget-object p1, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result p1
 
-    if-nez p1, :cond_55
+    if-nez p1, :cond_4
 
     sget-object p1, Lcom/vivo/camera/unlock/WatermarkHook;->sModel:Ljava/lang/String;
 
     invoke-static {p0, p1}, Lcom/vivo/camera/unlock/WatermarkHook;->installModel(Ljava/lang/ClassLoader;Ljava/lang/String;)V
-    :try_end_55
-    .catchall {:try_start_a .. :try_end_55} :catchall_57
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     .line 73
-    :cond_55
+    :cond_4
     monitor-exit v0
 
     return-void
 
     .line 63
-    :catchall_57
+    :catchall_0
     move-exception p0
 
     monitor-exit v0
@@ -2251,7 +2286,7 @@
 .end method
 
 .method private static installMissingResourceFallback(Ljava/lang/ClassLoader;)V
-    .registers 12
+    .locals 9
 
     .line 472
     const-string v0, "getImageDimensions"
@@ -2260,7 +2295,7 @@
 
     const-string v2, "VivoCamUnlock"
 
-    :try_start_6
+    :try_start_0
     const-string v3, "com.android.camera.utils.watermark.WatermarkUtils"
 
     const/4 v4, 0x0
@@ -2272,30 +2307,24 @@
     .line 473
     const-string v5, "getResourceId"
 
-    const/4 v6, 0x2
+    const-class v6, Landroid/content/Context;
 
-    new-array v7, v6, [Ljava/lang/Class;
+    const-class v7, Ljava/lang/String;
 
-    const-class v8, Landroid/content/Context;
+    filled-new-array {v6, v7}, [Ljava/lang/Class;
 
-    aput-object v8, v7, v4
+    move-result-object v6
 
-    const-class v8, Ljava/lang/String;
-
-    const/4 v9, 0x1
-
-    aput-object v8, v7, v9
-
-    invoke-virtual {v3, v5, v7}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v3, v5, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v5
 
     .line 474
-    new-instance v7, Lcom/vivo/camera/unlock/WatermarkHook$4;
+    new-instance v6, Lcom/vivo/camera/unlock/WatermarkHook$4;
 
-    invoke-direct {v7}, Lcom/vivo/camera/unlock/WatermarkHook$4;-><init>()V
+    invoke-direct {v6}, Lcom/vivo/camera/unlock/WatermarkHook$4;-><init>()V
 
-    invoke-static {v5, v7}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+    invoke-static {v5, v6}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
     .line 507
     const-string v5, "com.android.camera.utils.Utils"
@@ -2305,96 +2334,84 @@
     move-result-object v5
 
     .line 508
-    new-array v7, v6, [Ljava/lang/Class;
+    const-class v6, Landroid/content/Context;
 
-    const-class v8, Landroid/content/Context;
+    sget-object v7, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v8, v7, v4
+    filled-new-array {v6, v7}, [Ljava/lang/Class;
 
-    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    move-result-object v6
 
-    aput-object v8, v7, v9
+    invoke-virtual {v5, v1, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    invoke-virtual {v5, v1, v7}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
-
-    move-result-object v7
+    move-result-object v6
 
     .line 509
-    new-instance v8, Lcom/vivo/camera/unlock/WatermarkHook$5;
+    new-instance v7, Lcom/vivo/camera/unlock/WatermarkHook$5;
 
-    invoke-direct {v8}, Lcom/vivo/camera/unlock/WatermarkHook$5;-><init>()V
+    invoke-direct {v7}, Lcom/vivo/camera/unlock/WatermarkHook$5;-><init>()V
 
-    invoke-static {v7, v8}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+    invoke-static {v6, v7}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
     .line 522
-    const-string v7, "com.android.camera.utils.BitmapUtil"
+    const-string v6, "com.android.camera.utils.BitmapUtil"
 
-    invoke-static {v7, v4, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+    invoke-static {v6, v4, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
     .line 523
-    new-array v7, v6, [Ljava/lang/Class;
+    const-class v4, Landroid/content/Context;
 
-    const-class v8, Landroid/content/Context;
+    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v8, v7, v4
+    filled-new-array {v4, v6}, [Ljava/lang/Class;
+
+    move-result-object v4
+
+    invoke-virtual {p0, v0, v4}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v4
+
+    .line 524
+    new-instance v6, Lcom/vivo/camera/unlock/WatermarkHook$6;
+
+    invoke-direct {v6}, Lcom/vivo/camera/unlock/WatermarkHook$6;-><init>()V
+
+    invoke-static {v4, v6}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+
+    .line 542
+    const-string v4, "getWmSanrioFilePath"
+
+    const-class v6, Landroid/content/Context;
+
+    const-class v7, Ljava/lang/String;
 
     sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    aput-object v8, v7, v9
+    filled-new-array {v6, v7, v8}, [Ljava/lang/Class;
 
-    invoke-virtual {p0, v0, v7}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    move-result-object v6
 
-    move-result-object v7
-
-    .line 524
-    new-instance v8, Lcom/vivo/camera/unlock/WatermarkHook$6;
-
-    invoke-direct {v8}, Lcom/vivo/camera/unlock/WatermarkHook$6;-><init>()V
-
-    invoke-static {v7, v8}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
-
-    .line 542
-    const-string v7, "getWmSanrioFilePath"
-
-    const/4 v8, 0x3
-
-    new-array v8, v8, [Ljava/lang/Class;
-
-    const-class v10, Landroid/content/Context;
-
-    aput-object v10, v8, v4
-
-    const-class v10, Ljava/lang/String;
-
-    aput-object v10, v8, v9
-
-    sget-object v10, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    aput-object v10, v8, v6
-
-    invoke-virtual {v3, v7, v8}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v3, v4, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v3
 
     .line 543
-    new-instance v7, Lcom/vivo/camera/unlock/WatermarkHook$7;
+    new-instance v4, Lcom/vivo/camera/unlock/WatermarkHook$7;
 
-    invoke-direct {v7}, Lcom/vivo/camera/unlock/WatermarkHook$7;-><init>()V
+    invoke-direct {v4}, Lcom/vivo/camera/unlock/WatermarkHook$7;-><init>()V
 
-    invoke-static {v3, v7}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+    invoke-static {v3, v4}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
     .line 569
-    new-array v3, v6, [Ljava/lang/Class;
+    const-class v3, Landroid/content/Context;
 
-    const-class v7, Landroid/content/Context;
+    const-class v4, Ljava/lang/String;
 
-    aput-object v7, v3, v4
+    filled-new-array {v3, v4}, [Ljava/lang/Class;
 
-    const-class v7, Ljava/lang/String;
-
-    aput-object v7, v3, v9
+    move-result-object v3
 
     invoke-virtual {v5, v1, v3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
@@ -2408,15 +2425,13 @@
     invoke-static {v1, v3}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
     .line 582
-    new-array v1, v6, [Ljava/lang/Class;
-
-    const-class v3, Landroid/content/Context;
-
-    aput-object v3, v1, v4
+    const-class v1, Landroid/content/Context;
 
     const-class v3, Ljava/lang/String;
 
-    aput-object v3, v1, v9
+    filled-new-array {v1, v3}, [Ljava/lang/Class;
+
+    move-result-object v1
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
@@ -2433,14 +2448,14 @@
     const-string p0, "watermark missing-resource fallback installed"
 
     invoke-static {v2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_ad
-    .catchall {:try_start_6 .. :try_end_ad} :catchall_ae
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 598
-    goto :goto_c5
+    goto :goto_0
 
     .line 596
-    :catchall_ae
+    :catchall_0
     move-exception p0
 
     .line 597
@@ -2465,17 +2480,17 @@
     invoke-static {v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 599
-    :goto_c5
+    :goto_0
     return-void
 .end method
 
 .method private static installModel(Ljava/lang/ClassLoader;Ljava/lang/String;)V
-    .registers 14
+    .locals 12
 
-    .line 726
+    .line 739
     const-string v0, "VivoCamUnlock"
 
-    :try_start_2
+    :try_start_0
     const-string v1, "com.android.camera.utils.watermark.WatermarkUtils"
 
     const/4 v2, 0x0
@@ -2484,97 +2499,97 @@
 
     move-result-object v1
 
-    .line 727
+    .line 740
     const-string v3, "com.android.camera.utils.watermark.WMLogo"
 
     invoke-static {v3, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 728
-    const/4 v3, 0x1
+    .line 741
+    const-class v3, Ljava/lang/String;
 
-    new-array v4, v3, [Ljava/lang/Class;
+    filled-new-array {v3}, [Ljava/lang/Class;
 
-    const-class v5, Ljava/lang/String;
+    move-result-object v3
 
-    aput-object v5, v4, v2
+    invoke-virtual {p0, v3}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
-    invoke-virtual {p0, v4}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    move-result-object v5
 
-    move-result-object v7
+    .line 742
+    const-string v3, "title"
 
-    .line 729
-    const-string v4, "title"
+    invoke-virtual {p0, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
-    invoke-virtual {p0, v4}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object v8
 
-    move-result-object v10
+    .line 743
+    const-string v3, "product"
 
-    .line 730
-    const-string v4, "product"
+    invoke-virtual {p0, v3}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
-    invoke-virtual {p0, v4}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    move-result-object v9
 
-    move-result-object v11
+    .line 744
+    const/4 p0, 0x1
 
-    .line 731
-    invoke-virtual {v10, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    invoke-virtual {v8, p0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 732
-    invoke-virtual {v11, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    .line 745
+    invoke-virtual {v9, p0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 733
+    .line 746
     invoke-static {p1}, Lcom/vivo/camera/unlock/WatermarkHook;->isBranded(Ljava/lang/String;)Z
 
-    move-result v9
+    move-result v7
 
-    .line 734
+    .line 747
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
-    move-result p0
+    move-result v3
 
     const/16 v4, 0x10
 
-    if-lt p0, v4, :cond_3f
+    if-lt v3, v4, :cond_0
 
-    const/16 p0, 0xf
+    const/16 v3, 0xf
 
-    invoke-virtual {p1, v2, p0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    invoke-virtual {p1, v2, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v3
 
-    goto :goto_40
+    goto :goto_0
 
-    :cond_3f
-    move-object p0, p1
+    :cond_0
+    move-object v3, p1
 
-    .line 736
-    :goto_40
+    .line 749
+    :goto_0
     const-string v4, "generateLogoText"
-
-    new-array v5, v3, [Ljava/lang/Class;
 
     sget-object v6, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
-    aput-object v6, v5, v2
+    filled-new-array {v6}, [Ljava/lang/Class;
 
-    invoke-virtual {v1, v4, v5}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    move-result-object v6
 
-    move-result-object v4
+    invoke-virtual {v1, v4, v6}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    .line 737
-    new-instance v5, Lcom/vivo/camera/unlock/WatermarkHook$10;
+    move-result-object v10
 
-    move-object v6, v5
+    .line 750
+    new-instance v11, Lcom/vivo/camera/unlock/WatermarkHook$10;
 
-    move-object v8, p1
+    move-object v4, v11
 
-    invoke-direct/range {v6 .. v11}, Lcom/vivo/camera/unlock/WatermarkHook$10;-><init>(Ljava/lang/reflect/Constructor;Ljava/lang/String;ZLjava/lang/reflect/Field;Ljava/lang/reflect/Field;)V
+    move-object v6, p1
 
-    invoke-static {v4, v5}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+    invoke-direct/range {v4 .. v9}, Lcom/vivo/camera/unlock/WatermarkHook$10;-><init>(Ljava/lang/reflect/Constructor;Ljava/lang/String;ZLjava/lang/reflect/Field;Ljava/lang/reflect/Field;)V
 
-    .line 752
+    invoke-static {v10, v11}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+
+    .line 765
     const-string v4, "getLogoLimitName"
 
     new-array v2, v2, [Ljava/lang/Class;
@@ -2583,22 +2598,22 @@
 
     move-result-object v1
 
-    .line 753
+    .line 766
     new-instance v2, Lcom/vivo/camera/unlock/WatermarkHook$11;
 
-    invoke-direct {v2, p0}, Lcom/vivo/camera/unlock/WatermarkHook$11;-><init>(Ljava/lang/String;)V
+    invoke-direct {v2, v3}, Lcom/vivo/camera/unlock/WatermarkHook$11;-><init>(Ljava/lang/String;)V
 
     invoke-static {v1, v2}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 759
-    sget-boolean p0, Lcom/vivo/camera/unlock/WatermarkHook;->sModelLogged:Z
+    .line 772
+    sget-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sModelLogged:Z
 
-    if-nez p0, :cond_82
+    if-nez v1, :cond_1
 
-    .line 760
-    sput-boolean v3, Lcom/vivo/camera/unlock/WatermarkHook;->sModelLogged:Z
+    .line 773
+    sput-boolean p0, Lcom/vivo/camera/unlock/WatermarkHook;->sModelLogged:Z
 
-    .line 761
+    .line 774
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2618,18 +2633,18 @@
     move-result-object p0
 
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_82
-    .catchall {:try_start_2 .. :try_end_82} :catchall_83
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 765
-    :cond_82
-    goto :goto_9a
+    .line 778
+    :cond_1
+    goto :goto_1
 
-    .line 763
-    :catchall_83
+    .line 776
+    :catchall_0
     move-exception p0
 
-    .line 764
+    .line 777
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2650,19 +2665,19 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 766
-    :goto_9a
+    .line 779
+    :goto_1
     return-void
 .end method
 
 .method private static installSanrioClickBypass(Ljava/lang/ClassLoader;)V
-    .registers 6
+    .locals 3
 
-    .line 115
+    .line 125
     const-string v0, "VivoCamUnlock"
 
-    :try_start_2
-    const-string v1, "yk.l"
+    :try_start_0
+    const-string v1, "wk.e"
 
     const/4 v2, 0x0
 
@@ -2670,43 +2685,41 @@
 
     move-result-object p0
 
-    .line 116
+    .line 126
     const-string v1, "beforeOnItemClick"
 
-    const/4 v3, 0x1
+    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    new-array v3, v3, [Ljava/lang/Class;
+    filled-new-array {v2}, [Ljava/lang/Class;
 
-    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    move-result-object v2
 
-    aput-object v4, v3, v2
-
-    invoke-virtual {p0, v1, v3}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {p0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object p0
 
-    .line 117
+    .line 127
     new-instance v1, Lcom/vivo/camera/unlock/WatermarkHook$2;
 
     invoke-direct {v1}, Lcom/vivo/camera/unlock/WatermarkHook$2;-><init>()V
 
     invoke-static {p0, v1}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
 
-    .line 124
+    .line 134
     const-string p0, "sanrio click bypass installed"
 
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_23
-    .catchall {:try_start_2 .. :try_end_23} :catchall_24
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 127
-    goto :goto_3b
+    .line 137
+    goto :goto_0
 
-    .line 125
-    :catchall_24
+    .line 135
+    :catchall_0
     move-exception p0
 
-    .line 126
+    .line 136
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2727,13 +2740,13 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 128
-    :goto_3b
+    .line 138
+    :goto_0
     return-void
 .end method
 
 .method private static installUnlock(Ljava/lang/ClassLoader;)V
-    .registers 10
+    .locals 11
 
     .line 76
     const-string v0, "VivoCamUnlock"
@@ -2757,71 +2770,85 @@
     .line 79
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->installMissingResourceFallback(Ljava/lang/ClassLoader;)V
 
-    .line 81
-    :try_start_16
+    .line 80
+    invoke-static {p0}, Lcom/vivo/camera/unlock/SeasonalArtwork;->install(Ljava/lang/ClassLoader;)V
+
+    .line 82
+    :try_start_0
     const-string v1, "com.android.camera.featureconfig.configuration.watermark.WatermarkJSON"
 
     const/4 v2, 0x0
 
     invoke-static {v1, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
-    move-result-object p0
-
-    .line 82
-    nop
+    move-result-object v1
 
     .line 83
-    invoke-virtual {p0}, Ljava/lang/Class;->getDeclaredConstructors()[Ljava/lang/reflect/Constructor;
+    new-instance v3, Lcom/vivo/camera/unlock/SeasonalWatermarks;
 
-    move-result-object p0
-
-    array-length v1, p0
-
-    move v3, v2
-
-    move v4, v3
-
-    :goto_25
-    if-ge v3, v1, :cond_44
-
-    aget-object v5, p0, v3
+    invoke-direct {v3}, Lcom/vivo/camera/unlock/SeasonalWatermarks;-><init>()V
 
     .line 84
-    invoke-virtual {v5}, Ljava/lang/reflect/Constructor;->getParameterTypes()[Ljava/lang/Class;
-
-    move-result-object v6
+    nop
 
     .line 85
-    array-length v7, v6
+    invoke-virtual {v1}, Ljava/lang/Class;->getDeclaredConstructors()[Ljava/lang/reflect/Constructor;
 
-    const/4 v8, 0x1
+    move-result-object v1
 
-    if-ne v7, v8, :cond_41
+    array-length v4, v1
 
-    aget-object v6, v6, v2
+    move v5, v2
 
-    const-class v7, Ljava/lang/String;
+    move v6, v5
 
-    if-ne v6, v7, :cond_41
+    :goto_0
+    if-ge v5, v4, :cond_1
+
+    aget-object v7, v1, v5
 
     .line 86
-    new-instance v6, Lcom/vivo/camera/unlock/WatermarkHook$1;
+    invoke-virtual {v7}, Ljava/lang/reflect/Constructor;->getParameterTypes()[Ljava/lang/Class;
 
-    invoke-direct {v6}, Lcom/vivo/camera/unlock/WatermarkHook$1;-><init>()V
+    move-result-object v8
 
-    invoke-static {v5, v6}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+    .line 87
+    array-length v9, v8
 
-    .line 97
-    add-int/lit8 v4, v4, 0x1
+    const/4 v10, 0x1
 
-    .line 83
-    :cond_41
-    add-int/lit8 v3, v3, 0x1
+    if-ne v9, v10, :cond_0
 
-    goto :goto_25
+    aget-object v8, v8, v2
 
-    .line 100
-    :cond_44
+    const-class v9, Ljava/lang/String;
+
+    if-ne v8, v9, :cond_0
+
+    .line 88
+    new-instance v8, Lcom/vivo/camera/unlock/WatermarkHook$1;
+
+    invoke-direct {v8, v3}, Lcom/vivo/camera/unlock/WatermarkHook$1;-><init>(Lcom/vivo/camera/unlock/SeasonalWatermarks;)V
+
+    invoke-static {v7, v8}, Lde/robv/android/xposed/XposedBridge;->hookMethod(Ljava/lang/reflect/Member;Lde/robv/android/xposed/XC_MethodHook;)Lde/robv/android/xposed/XC_MethodHook$Unhook;
+
+    .line 106
+    add-int/lit8 v6, v6, 0x1
+
+    .line 85
+    :cond_0
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    .line 109
+    :cond_1
+    if-lez v6, :cond_2
+
+    invoke-virtual {v3, p0}, Lcom/vivo/camera/unlock/SeasonalWatermarks;->install(Ljava/lang/ClassLoader;)V
+
+    .line 110
+    :cond_2
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2832,7 +2859,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -2841,17 +2868,17 @@
     move-result-object p0
 
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_5a
-    .catchall {:try_start_16 .. :try_end_5a} :catchall_5b
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 103
-    goto :goto_72
+    .line 113
+    goto :goto_1
 
-    .line 101
-    :catchall_5b
+    .line 111
+    :catchall_0
     move-exception p0
 
-    .line 102
+    .line 112
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2872,15 +2899,15 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 104
-    :goto_72
+    .line 114
+    :goto_1
     return-void
 .end method
 
 .method private static isBranded(Ljava/lang/String;)Z
-    .registers 8
+    .locals 7
 
-    .line 721
+    .line 734
     const-string v0, "vivo"
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -2907,53 +2934,53 @@
 .end method
 
 .method private static isSafe(Ljava/lang/String;)Z
-    .registers 1
+    .locals 0
 
     .line 640
-    if-eqz p0, :cond_a
+    if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result p0
 
-    if-nez p0, :cond_a
+    if-nez p0, :cond_0
 
     const/4 p0, 0x1
 
-    goto :goto_b
+    goto :goto_0
 
-    :cond_a
+    :cond_0
     const/4 p0, 0x0
 
-    :goto_b
+    :goto_0
     return p0
 .end method
 
 .method private static isThemeId(I)Z
-    .registers 2
+    .locals 1
 
-    .line 179
+    .line 175
     const/high16 v0, -0x1000000
 
     and-int/2addr p0, v0
 
     const/high16 v0, 0x7e000000
 
-    if-ne p0, v0, :cond_9
+    if-ne p0, v0, :cond_0
 
     const/4 p0, 0x1
 
-    goto :goto_a
+    goto :goto_0
 
-    :cond_9
+    :cond_0
     const/4 p0, 0x0
 
-    :goto_a
+    :goto_0
     return p0
 .end method
 
 .method private static mergeWithPool([Ljava/lang/String;)[Ljava/lang/String;
-    .registers 8
+    .locals 8
 
     .line 644
     invoke-static {}, Lcom/vivo/camera/unlock/WatermarkHook;->poolMap()Ljava/util/Map;
@@ -2961,61 +2988,90 @@
     move-result-object v0
 
     .line 645
-    if-eqz v0, :cond_8a
+    if-eqz v0, :cond_9
 
     invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_e
+    if-eqz v1, :cond_0
 
-    goto/16 :goto_8a
+    goto/16 :goto_3
 
     .line 646
-    :cond_e
+    :cond_0
     new-instance v1, Ljava/util/LinkedHashSet;
 
     invoke-direct {v1}, Ljava/util/LinkedHashSet;-><init>()V
 
-    .line 647
-    const/4 v2, 0x0
-
-    if-eqz p0, :cond_2a
-
     .line 648
-    array-length v3, p0
-
-    move v4, v2
-
-    :goto_18
-    if-ge v4, v3, :cond_2a
-
-    aget-object v5, p0, v4
+    nop
 
     .line 649
-    if-eqz v5, :cond_27
+    const/4 v2, 0x1
 
-    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+    const/4 v3, 0x0
+
+    if-eqz p0, :cond_3
+
+    .line 650
+    array-length v4, p0
+
+    move v5, v3
+
+    :goto_0
+    if-ge v5, v4, :cond_3
+
+    aget-object v6, p0, v5
+
+    .line 651
+    if-eqz v6, :cond_1
+
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v7
+
+    if-nez v7, :cond_1
+
+    invoke-virtual {v1, v6}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    .line 652
+    :cond_1
+    invoke-virtual {v1}, Ljava/util/LinkedHashSet;->size()I
 
     move-result v6
 
-    if-nez v6, :cond_27
+    if-ne v6, v2, :cond_2
 
-    invoke-virtual {v1, v5}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+    const-string v6, "GRADUATE_SCHOOL"
 
-    .line 648
-    :cond_27
-    add-int/lit8 v4, v4, 0x1
+    invoke-interface {v0, v6}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
-    goto :goto_18
+    move-result v7
 
-    .line 652
-    :cond_2a
-    invoke-virtual {v1}, Ljava/util/LinkedHashSet;->size()I
+    if-eqz v7, :cond_2
 
-    move-result v3
+    invoke-virtual {v1, v6}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 
-    .line 653
+    .line 650
+    :cond_2
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    .line 655
+    :cond_3
+    if-nez p0, :cond_4
+
+    move v4, v3
+
+    goto :goto_1
+
+    :cond_4
+    array-length v4, p0
+
+    .line 656
+    :goto_1
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object v0
@@ -3024,152 +3080,150 @@
 
     move-result-object v0
 
-    :goto_36
+    :goto_2
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_50
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v4
-
-    .line 654
-    instance-of v5, v4, Ljava/lang/String;
-
-    if-eqz v5, :cond_4f
-
-    check-cast v4, Ljava/lang/String;
-
-    invoke-static {v4}, Lcom/vivo/camera/unlock/WatermarkHook;->isSafe(Ljava/lang/String;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_4f
+    if-eqz v5, :cond_6
 
-    invoke-virtual {v1, v4}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    .line 655
-    :cond_4f
-    goto :goto_36
+    move-result-object v5
 
-    .line 656
-    :cond_50
-    invoke-virtual {v1}, Ljava/util/LinkedHashSet;->size()I
+    .line 657
+    instance-of v6, v5, Ljava/lang/String;
 
-    move-result v0
+    if-eqz v6, :cond_5
 
-    if-ne v0, v3, :cond_57
+    check-cast v5, Ljava/lang/String;
+
+    invoke-static {v5}, Lcom/vivo/camera/unlock/WatermarkHook;->isSafe(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_5
+
+    invoke-virtual {v1, v5}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    .line 658
+    :cond_5
+    goto :goto_2
+
+    .line 659
+    :cond_6
+    new-array v0, v3, [Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/util/LinkedHashSet;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Ljava/lang/String;
+
+    .line 660
+    invoke-static {p0, v0}, Ljava/util/Arrays;->equals([Ljava/lang/Object;[Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
 
     return-object p0
 
-    .line 657
-    :cond_57
-    new-array p0, v2, [Ljava/lang/String;
+    .line 661
+    :cond_7
+    sget-boolean p0, Lcom/vivo/camera/unlock/WatermarkHook;->sSupportLogged:Z
 
-    invoke-virtual {v1, p0}, Ljava/util/LinkedHashSet;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+    if-nez p0, :cond_8
 
-    move-result-object p0
+    .line 662
+    sput-boolean v2, Lcom/vivo/camera/unlock/WatermarkHook;->sSupportLogged:Z
 
-    check-cast p0, [Ljava/lang/String;
+    .line 663
+    new-instance p0, Ljava/lang/StringBuilder;
 
-    .line 658
-    sget-boolean v0, Lcom/vivo/camera/unlock/WatermarkHook;->sSupportLogged:Z
-
-    if-nez v0, :cond_89
-
-    .line 659
-    const/4 v0, 0x1
-
-    sput-boolean v0, Lcom/vivo/camera/unlock/WatermarkHook;->sSupportLogged:Z
-
-    .line 660
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, "watermark templates unlocked: "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    move-result-object p0
 
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    move-result-object p0
 
     const-string v1, " -> "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    move-result-object p0
 
-    array-length v1, p0
+    array-length v1, v0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v0
+    move-result-object p0
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object p0
 
     const-string v1, "VivoCamUnlock"
 
-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 662
-    :cond_89
-    return-object p0
+    .line 665
+    :cond_8
+    return-object v0
 
     .line 645
-    :cond_8a
-    :goto_8a
+    :cond_9
+    :goto_3
     return-object p0
 .end method
 
-.method private static openThemeAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
-    .registers 11
+.method static openThemeAsset(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
+    .locals 9
 
-    .line 316
+    .line 312
     const-string v0, "com.vivo.camera.unlock"
 
     sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sModulePath:Ljava/lang/String;
 
-    .line 317
-    const-string v2, "assets/"
+    .line 313
+    const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    const-string v3, "VivoCamUnlock"
 
-    const-string v4, "VivoCamUnlock"
+    const-string v4, "assets/"
 
-    if-eqz v1, :cond_6b
+    if-eqz v1, :cond_2
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v5
 
-    if-nez v5, :cond_6b
+    if-nez v5, :cond_2
 
-    .line 318
+    .line 314
     nop
 
-    .line 320
-    :try_start_12
+    .line 316
+    :try_start_0
     new-instance v5, Ljava/util/zip/ZipFile;
 
     invoke-direct {v5, v1}, Ljava/util/zip/ZipFile;-><init>(Ljava/lang/String;)V
-    :try_end_17
-    .catchall {:try_start_12 .. :try_end_17} :catchall_44
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    .line 321
-    :try_start_17
+    .line 317
+    :try_start_1
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
@@ -3185,63 +3239,63 @@
 
     move-result-object v1
 
-    .line 322
-    if-eqz v1, :cond_3c
+    .line 318
+    if-eqz v1, :cond_0
 
     array-length v6, v1
 
-    if-lez v6, :cond_3c
+    if-lez v6, :cond_0
 
     new-instance v6, Ljava/io/ByteArrayInputStream;
 
     invoke-direct {v6, v1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
-    :try_end_36
-    .catchall {:try_start_17 .. :try_end_36} :catchall_42
-
-    .line 326
-    :try_start_36
-    invoke-virtual {v5}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_39
-    .catchall {:try_start_36 .. :try_end_39} :catchall_3a
-
-    goto :goto_3b
-
-    :catchall_3a
-    move-exception p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
     .line 322
-    :goto_3b
+    :try_start_2
+    invoke-virtual {v5}, Ljava/util/zip/ZipFile;->close()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    .line 318
+    :goto_0
     return-object v6
 
-    .line 326
-    :cond_3c
-    :try_start_3c
+    .line 322
+    :cond_0
+    :try_start_3
     invoke-virtual {v5}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_3f
-    .catchall {:try_start_3c .. :try_end_3f} :catchall_40
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    goto :goto_6b
+    goto :goto_3
 
-    :catchall_40
+    :catchall_1
     move-exception v1
-
-    .line 327
-    goto :goto_6b
 
     .line 323
-    :catchall_42
+    goto :goto_3
+
+    .line 319
+    :catchall_2
     move-exception v1
 
-    goto :goto_46
+    goto :goto_1
 
-    :catchall_44
+    :catchall_3
     move-exception v1
 
-    move-object v5, v3
+    move-object v5, v2
 
-    .line 324
-    :goto_46
-    :try_start_46
+    .line 320
+    :goto_1
+    :try_start_4
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -3260,51 +3314,93 @@
 
     move-result-object v1
 
-    invoke-static {v4, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_5c
-    .catchall {:try_start_46 .. :try_end_5c} :catchall_62
+    invoke-static {v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_4
 
-    .line 326
-    if-eqz v5, :cond_6b
+    .line 322
+    if-eqz v5, :cond_2
 
-    :try_start_5e
+    :try_start_5
     invoke-virtual {v5}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_61
-    .catchall {:try_start_5e .. :try_end_61} :catchall_40
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_1
 
-    goto :goto_6b
+    goto :goto_3
 
-    :catchall_62
+    :catchall_4
     move-exception p0
 
-    if-eqz v5, :cond_6a
+    if-eqz v5, :cond_1
 
-    :try_start_65
+    :try_start_6
     invoke-virtual {v5}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_68
-    .catchall {:try_start_65 .. :try_end_68} :catchall_69
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_5
 
-    goto :goto_6a
+    goto :goto_2
 
-    :catchall_69
+    :catchall_5
     move-exception p1
 
-    .line 327
-    :cond_6a
-    :goto_6a
+    .line 323
+    :cond_1
+    :goto_2
     throw p0
 
+    .line 326
+    :cond_2
+    :goto_3
+    :try_start_7
+    const-class v1, Lcom/vivo/camera/unlock/WatermarkHook;
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v1
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v5}, Ljava/lang/ClassLoader;->getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v1
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_6
+
+    .line 327
+    if-eqz v1, :cond_3
+
+    return-object v1
+
+    .line 328
+    :catchall_6
+    move-exception v1
+
+    :cond_3
+    nop
+
     .line 329
-    :cond_6b
-    :goto_6b
-    if-eqz p0, :cond_fc
+    if-eqz p0, :cond_6
 
     .line 331
     const/4 v1, 0x0
 
     const/4 v5, 0x2
 
-    :try_start_6f
+    :try_start_8
     invoke-virtual {p0, v0, v5}, Landroid/content/Context;->createPackageContext(Ljava/lang/String;I)Landroid/content/Context;
 
     move-result-object v5
@@ -3329,19 +3425,19 @@
     new-array v7, v7, [B
 
     .line 336
-    :goto_84
+    :goto_4
     invoke-virtual {v5, v7}, Ljava/io/InputStream;->read([B)I
 
     move-result v8
 
-    if-lez v8, :cond_8e
+    if-lez v8, :cond_4
 
     invoke-virtual {v6, v7, v1, v8}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    goto :goto_84
+    goto :goto_4
 
     .line 337
-    :cond_8e
+    :cond_4
     invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 
     .line 338
@@ -3352,13 +3448,13 @@
     move-result-object v6
 
     invoke-direct {v5, v6}, Ljava/io/ByteArrayInputStream;-><init>([B)V
-    :try_end_9a
-    .catchall {:try_start_6f .. :try_end_9a} :catchall_9b
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_7
 
     return-object v5
 
     .line 339
-    :catchall_9b
+    :catchall_7
     move-exception v5
 
     .line 340
@@ -3380,10 +3476,10 @@
 
     move-result-object v5
 
-    invoke-static {v4, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v3, v5}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 343
-    :try_start_b2
+    :try_start_9
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
@@ -3405,7 +3501,7 @@
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -3425,26 +3521,26 @@
     invoke-virtual {v0}, Ljava/util/zip/ZipFile;->close()V
 
     .line 348
-    if-eqz p0, :cond_e4
+    if-eqz p0, :cond_5
 
     array-length p1, p0
 
-    if-lez p1, :cond_e4
+    if-lez p1, :cond_5
 
     new-instance p1, Ljava/io/ByteArrayInputStream;
 
     invoke-direct {p1, p0}, Ljava/io/ByteArrayInputStream;-><init>([B)V
-    :try_end_e3
-    .catchall {:try_start_b2 .. :try_end_e3} :catchall_e5
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_8
 
     return-object p1
 
     .line 351
-    :cond_e4
-    goto :goto_fc
+    :cond_5
+    goto :goto_5
 
     .line 349
-    :catchall_e5
+    :catchall_8
     move-exception p0
 
     .line 350
@@ -3466,16 +3562,16 @@
 
     move-result-object p0
 
-    invoke-static {v4, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v3, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 353
-    :cond_fc
-    :goto_fc
-    return-object v3
+    :cond_6
+    :goto_5
+    return-object v2
 .end method
 
 .method private static poolMap()Ljava/util/Map;
-    .registers 9
+    .locals 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -3490,62 +3586,62 @@
     sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sPool:Ljava/util/Map;
 
     .line 603
-    if-eqz v1, :cond_7
+    if-eqz v1, :cond_0
 
     return-object v1
 
     .line 604
-    :cond_7
+    :cond_0
     sget-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sPoolFailed:Z
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_86
+    if-nez v1, :cond_6
 
     sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sCl:Ljava/lang/ClassLoader;
 
-    if-nez v1, :cond_12
+    if-nez v1, :cond_1
 
-    goto/16 :goto_86
+    goto/16 :goto_3
 
     .line 606
-    :cond_12
+    :cond_1
     const/4 v1, 0x1
 
-    :try_start_13
-    const-string v3, "mm.j"
+    :try_start_0
+    const-string v3, "om.j"
 
     sget-object v4, Lcom/vivo/camera/unlock/WatermarkHook;->sCl:Ljava/lang/ClassLoader;
 
     invoke-static {v3, v1, v4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v3
-    :try_end_1b
-    .catchall {:try_start_13 .. :try_end_1b} :catchall_6c
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 607
     nop
 
     .line 609
-    :try_start_1c
+    :try_start_1
     const-string v4, "c"
 
     invoke-virtual {v3, v4}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v3
-    :try_end_22
-    .catch Ljava/lang/NoSuchFieldException; {:try_start_1c .. :try_end_22} :catch_23
-    .catchall {:try_start_1c .. :try_end_22} :catchall_6c
+    :try_end_1
+    .catch Ljava/lang/NoSuchFieldException; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     .line 617
-    goto :goto_4b
+    goto :goto_1
 
     .line 610
-    :catch_23
+    :catch_0
     move-exception v4
 
     .line 611
-    :try_start_24
+    :try_start_2
     invoke-virtual {v3}, Ljava/lang/Class;->getDeclaredFields()[Ljava/lang/reflect/Field;
 
     move-result-object v3
@@ -3554,8 +3650,8 @@
 
     const/4 v5, 0x0
 
-    :goto_2a
-    if-ge v5, v4, :cond_4a
+    :goto_0
+    if-ge v5, v4, :cond_3
 
     aget-object v6, v3, v5
 
@@ -3568,7 +3664,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_47
+    if-eqz v7, :cond_2
 
     const-class v7, Ljava/util/Map;
 
@@ -3580,7 +3676,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_47
+    if-eqz v7, :cond_2
 
     .line 613
     nop
@@ -3588,20 +3684,20 @@
     .line 614
     move-object v3, v6
 
-    goto :goto_4b
+    goto :goto_1
 
     .line 611
-    :cond_47
+    :cond_2
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_2a
+    goto :goto_0
 
-    :cond_4a
+    :cond_3
     move-object v3, v2
 
     .line 618
-    :goto_4b
-    if-nez v3, :cond_55
+    :goto_1
+    if-nez v3, :cond_4
 
     .line 619
     sput-boolean v1, Lcom/vivo/camera/unlock/WatermarkHook;->sPoolFailed:Z
@@ -3615,7 +3711,7 @@
     return-object v2
 
     .line 623
-    :cond_55
+    :cond_4
     invoke-virtual {v3, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
     .line 624
@@ -3626,7 +3722,7 @@
     .line 625
     instance-of v4, v3, Ljava/util/Map;
 
-    if-eqz v4, :cond_6b
+    if-eqz v4, :cond_5
 
     .line 626
     check-cast v3, Ljava/util/Map;
@@ -3636,22 +3732,22 @@
 
     move-result v4
 
-    if-nez v4, :cond_6b
+    if-nez v4, :cond_5
 
     .line 628
     sput-object v3, Lcom/vivo/camera/unlock/WatermarkHook;->sPool:Ljava/util/Map;
-    :try_end_6a
-    .catchall {:try_start_24 .. :try_end_6a} :catchall_6c
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
     .line 629
     return-object v3
 
     .line 635
-    :cond_6b
-    goto :goto_85
+    :cond_5
+    goto :goto_2
 
     .line 632
-    :catchall_6c
+    :catchall_0
     move-exception v3
 
     .line 633
@@ -3679,215 +3775,108 @@
     invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 636
-    :goto_85
+    :goto_2
     return-object v2
 
     .line 604
-    :cond_86
-    :goto_86
+    :cond_6
+    :goto_3
     return-object v2
 .end method
 
 .method private static readZipEntry(Ljava/util/zip/ZipFile;Ljava/lang/String;)[B
-    .registers 6
+    .locals 4
 
-    .line 301
+    .line 297
     const/4 v0, 0x0
 
-    :try_start_1
+    :try_start_0
     invoke-virtual {p0, p1}, Ljava/util/zip/ZipFile;->getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;
 
     move-result-object p1
 
-    .line 302
-    if-nez p1, :cond_8
+    .line 298
+    if-nez p1, :cond_0
 
     return-object v0
 
-    .line 303
-    :cond_8
+    .line 299
+    :cond_0
     invoke-virtual {p0, p1}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
 
     move-result-object p0
 
-    .line 304
+    .line 300
     new-instance p1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {p1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 305
+    .line 301
     const/16 v1, 0x2000
 
     new-array v1, v1, [B
 
-    .line 307
-    :goto_15
+    .line 303
+    :goto_0
     invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
 
     move-result v2
 
-    if-lez v2, :cond_20
+    if-lez v2, :cond_1
 
     const/4 v3, 0x0
 
     invoke-virtual {p1, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    goto :goto_15
+    goto :goto_0
 
-    .line 308
-    :cond_20
+    .line 304
+    :cond_1
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    .line 309
+    .line 305
     invoke-virtual {p1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
-    :try_end_27
-    .catchall {:try_start_1 .. :try_end_27} :catchall_28
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 310
-    :catchall_28
+    .line 306
+    :catchall_0
     move-exception p0
 
-    .line 311
+    .line 307
     return-object v0
 .end method
 
 .method public static setModulePath(Ljava/lang/String;)V
-    .registers 2
+    .locals 1
 
-    .line 161
-    if-eqz p0, :cond_a
+    .line 171
+    if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_0
 
     sput-object p0, Lcom/vivo/camera/unlock/WatermarkHook;->sModulePath:Ljava/lang/String;
-
-    .line 162
-    :cond_a
-    return-void
-.end method
-
-.method public static setModulePathFromParam(Ljava/lang/Object;)V
-    .registers 4
-
-    .line 165
-    const-string v0, "VivoCamUnlock"
-
-    if-nez p0, :cond_5
-
-    return-void
-
-    .line 167
-    :cond_5
-    :try_start_5
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    move-result-object v1
-
-    const-string v2, "modulePath"
-
-    invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v1
-
-    .line 168
-    invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p0
-
-    .line 169
-    instance-of v1, p0, Ljava/lang/String;
-
-    if-eqz v1, :cond_24
-
-    move-object v1, p0
-
-    check-cast v1, Ljava/lang/String;
-
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-nez v1, :cond_24
-
-    .line 170
-    check-cast p0, Ljava/lang/String;
-
-    sput-object p0, Lcom/vivo/camera/unlock/WatermarkHook;->sModulePath:Ljava/lang/String;
-    :try_end_24
-    .catchall {:try_start_5 .. :try_end_24} :catchall_25
-
-    .line 174
-    :cond_24
-    goto :goto_3c
 
     .line 172
-    :catchall_25
-    move-exception p0
-
-    .line 173
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "modulePath reflect failed: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 175
-    :goto_3c
-    new-instance p0, Ljava/lang/StringBuilder;
-
-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "modulePath="
-
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    sget-object v1, Lcom/vivo/camera/unlock/WatermarkHook;->sModulePath:Ljava/lang/String;
-
-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 176
+    :cond_0
     return-void
 .end method
 
 .method private static themeFrameHeight(II)I
-    .registers 2
+    .locals 0
 
-    .line 237
-    packed-switch p0, :pswitch_data_4a
+    .line 233
+    packed-switch p0, :pswitch_data_0
 
-    .line 244
+    .line 240
     int-to-float p0, p1
 
     const p1, 0x3fcbc6a8    # 1.592f
@@ -3900,8 +3889,8 @@
 
     return p0
 
-    .line 243
-    :pswitch_d
+    .line 239
+    :pswitch_0
     int-to-float p0, p1
 
     const p1, 0x3f3c28f6    # 0.735f
@@ -3914,8 +3903,8 @@
 
     return p0
 
-    .line 242
-    :pswitch_17
+    .line 238
+    :pswitch_1
     int-to-float p0, p1
 
     const p1, 0x3f7ef9db    # 0.996f
@@ -3928,8 +3917,8 @@
 
     return p0
 
-    .line 241
-    :pswitch_21
+    .line 237
+    :pswitch_2
     int-to-float p0, p1
 
     const p1, 0x3f553f7d    # 0.833f
@@ -3942,8 +3931,8 @@
 
     return p0
 
-    .line 240
-    :pswitch_2b
+    .line 236
+    :pswitch_3
     int-to-float p0, p1
 
     const p1, 0x3fa6a7f0    # 1.302f
@@ -3956,8 +3945,8 @@
 
     return p0
 
-    .line 239
-    :pswitch_35
+    .line 235
+    :pswitch_4
     int-to-float p0, p1
 
     const p1, 0x40174bc7    # 2.364f
@@ -3970,8 +3959,8 @@
 
     return p0
 
-    .line 238
-    :pswitch_3f
+    .line 234
+    :pswitch_5
     int-to-float p0, p1
 
     const p1, 0x3ffd2f1b    # 1.978f
@@ -3986,21 +3975,21 @@
 
     nop
 
-    :pswitch_data_4a
+    :pswitch_data_0
     .packed-switch 0x1
-        :pswitch_3f
-        :pswitch_35
-        :pswitch_2b
-        :pswitch_21
-        :pswitch_17
-        :pswitch_d
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
     .end packed-switch
 .end method
 
 .method private static themeSentinelFor(Ljava/lang/String;)I
-    .registers 3
+    .locals 2
 
-    .line 273
+    .line 269
     const-string v0, "R.drawable."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -4009,77 +3998,88 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_0
 
     return v1
 
-    .line 274
-    :cond_a
+    .line 270
+    :cond_0
+    const-string v0, "R.drawable.watermark_ppmt_banner_image_"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_banner_fallthrough
+
+    goto :cond_3
+
+    :cond_banner_fallthrough
     const-string v0, "R.drawable.watermark_sanrio_big_image_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2d
+    if-nez v0, :cond_2
 
-    .line 275
+    .line 271
     const-string v0, "R.drawable.watermark_ppmt_big_image_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2d
+    if-nez v0, :cond_2
 
-    .line 276
+    .line 272
     const-string v0, "R.drawable.wm_polaroid_sanrio_bg_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2d
+    if-nez v0, :cond_2
 
-    .line 277
+    .line 273
     const-string v0, "R.drawable.wm_polaroid_ppmt_bg_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_1
 
-    goto :goto_2d
+    goto :goto_0
 
-    :cond_2b
+    :cond_1
     move v0, v1
 
-    goto :goto_2e
+    goto :goto_1
 
-    :cond_2d
-    :goto_2d
+    :cond_2
+    :goto_0
     const/4 v0, 0x1
 
-    .line 278
-    :goto_2e
-    if-nez v0, :cond_31
+    .line 274
+    :goto_1
+    if-nez v0, :cond_3
 
     return v1
 
-    .line 279
-    :cond_31
+    .line 275
+    :cond_3
     invoke-static {p0}, Lcom/vivo/camera/unlock/WatermarkHook;->themeStyle(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 280
-    if-gez v0, :cond_38
+    .line 276
+    if-gez v0, :cond_4
 
     return v1
 
-    .line 281
-    :cond_38
+    .line 277
+    :cond_4
     shl-int/lit8 v0, v0, 0x4
 
     const/high16 v1, 0x7e000000
@@ -4098,25 +4098,25 @@
 .end method
 
 .method private static themeSentinelForPath(Ljava/lang/String;)I
-    .registers 3
+    .locals 3
 
-    .line 285
+    .line 281
     const/4 v0, 0x0
 
-    if-nez p0, :cond_4
+    if-nez p0, :cond_0
 
     return v0
 
-    .line 286
-    :cond_4
+    .line 282
+    :cond_0
     const/16 v1, 0x2f
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v1
 
-    .line 287
-    if-ltz v1, :cond_12
+    .line 283
+    if-ltz v1, :cond_1
 
     add-int/lit8 v1, v1, 0x1
 
@@ -4124,67 +4124,78 @@
 
     move-result-object p0
 
-    .line 288
-    :cond_12
+    .line 284
+    :cond_1
     const/16 v1, 0x2e
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v1
 
-    .line 289
-    if-lez v1, :cond_1e
+    .line 285
+    if-lez v1, :cond_2
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 290
-    :cond_1e
+    .line 286
+    :cond_2
+    const-string v2, "watermark_ppmt_banner_image_"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_banner_path_fallthrough
+
+    goto :cond_4
+
+    :cond_banner_path_fallthrough
     const-string v1, "watermark_sanrio_big_image_"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_40
+    if-nez v1, :cond_4
 
-    .line 291
+    .line 287
     const-string v1, "watermark_ppmt_big_image_"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_40
+    if-nez v1, :cond_4
 
-    .line 292
+    .line 288
     const-string v1, "wm_polaroid_sanrio_bg_"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_40
+    if-nez v1, :cond_4
 
-    .line 293
+    .line 289
     const-string v1, "wm_polaroid_ppmt_bg_"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3f
+    if-eqz v1, :cond_3
 
-    goto :goto_40
+    goto :goto_0
 
-    .line 296
-    :cond_3f
+    .line 292
+    :cond_3
     return v0
 
-    .line 294
-    :cond_40
-    :goto_40
+    .line 290
+    :cond_4
+    :goto_0
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4211,14 +4222,14 @@
 .end method
 
 .method private static themeSize(I)[I
-    .registers 2
+    .locals 1
 
-    .line 224
+    .line 220
     const/16 v0, 0x438
 
-    packed-switch p0, :pswitch_data_3c
+    packed-switch p0, :pswitch_data_0
 
-    .line 231
+    .line 227
     const/16 p0, 0x708
 
     filled-new-array {v0, p0}, [I
@@ -4227,8 +4238,8 @@
 
     return-object p0
 
-    .line 230
-    :pswitch_c
+    .line 226
+    :pswitch_0
     const/16 p0, 0x960
 
     const/16 v0, 0x7d0
@@ -4239,8 +4250,8 @@
 
     return-object p0
 
-    .line 229
-    :pswitch_15
+    .line 225
+    :pswitch_1
     const/16 p0, 0x5a0
 
     const/16 v0, 0x640
@@ -4251,8 +4262,8 @@
 
     return-object p0
 
-    .line 228
-    :pswitch_1e
+    .line 224
+    :pswitch_2
     const/16 p0, 0x780
 
     const/16 v0, 0x6d6
@@ -4263,8 +4274,8 @@
 
     return-object p0
 
-    .line 227
-    :pswitch_27
+    .line 223
+    :pswitch_3
     const/16 p0, 0x5dc
 
     filled-new-array {v0, p0}, [I
@@ -4273,8 +4284,8 @@
 
     return-object p0
 
-    .line 226
-    :pswitch_2e
+    .line 222
+    :pswitch_4
     const/16 p0, 0xa8c
 
     filled-new-array {v0, p0}, [I
@@ -4283,8 +4294,8 @@
 
     return-object p0
 
-    .line 225
-    :pswitch_35
+    .line 221
+    :pswitch_5
     const/16 p0, 0x8ca
 
     filled-new-array {v0, p0}, [I
@@ -4293,28 +4304,28 @@
 
     return-object p0
 
-    :pswitch_data_3c
+    :pswitch_data_0
     .packed-switch 0x1
-        :pswitch_35
-        :pswitch_2e
-        :pswitch_27
-        :pswitch_1e
-        :pswitch_15
-        :pswitch_c
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
     .end packed-switch
 .end method
 
 .method private static themeStyle(Ljava/lang/String;)I
-    .registers 2
+    .locals 1
 
-    .line 184
+    .line 180
     const-string v0, "hello_kitty"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_93
+    if-nez v0, :cond_d
 
     const-string v0, "hello_kity"
 
@@ -4322,47 +4333,47 @@
 
     move-result v0
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_0
 
-    goto/16 :goto_93
+    goto/16 :goto_3
 
-    .line 185
-    :cond_12
+    .line 181
+    :cond_0
     const-string v0, "melody"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1
 
     const/4 p0, 0x2
 
     return p0
 
-    .line 186
-    :cond_1c
+    .line 182
+    :cond_1
     const-string v0, "kuromi"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_2
 
     const/4 p0, 0x3
 
     return p0
 
-    .line 187
-    :cond_26
+    .line 183
+    :cond_2
     const-string v0, "big_eared_dog"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_91
+    if-nez v0, :cond_c
 
     const-string v0, "cinanmoroll"
 
@@ -4370,19 +4381,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_37
+    if-eqz v0, :cond_3
 
-    goto :goto_91
+    goto :goto_2
 
-    .line 188
-    :cond_37
+    .line 184
+    :cond_3
     const-string v0, "pudding_dog"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_8f
+    if-nez v0, :cond_b
 
     const-string v0, "ponpon"
 
@@ -4390,19 +4401,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_48
+    if-eqz v0, :cond_4
 
-    goto :goto_8f
+    goto :goto_1
 
-    .line 189
-    :cond_48
+    .line 185
+    :cond_4
     const-string v0, "family"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_8d
+    if-nez v0, :cond_a
 
     const-string v0, "_all"
 
@@ -4410,7 +4421,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_8d
+    if-nez v0, :cond_a
 
     const-string v0, "sanrio_bg_all"
 
@@ -4418,250 +4429,242 @@
 
     move-result v0
 
-    if-eqz v0, :cond_61
+    if-eqz v0, :cond_5
 
-    goto :goto_8d
+    goto :goto_0
 
-    .line 191
-    :cond_61
+    .line 187
+    :cond_5
     const-string v0, "wonderworld"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6b
+    if-eqz v0, :cond_6
 
     const/4 p0, 0x6
 
     return p0
 
-    .line 192
-    :cond_6b
+    .line 188
+    :cond_6
     const-string v0, "clouds"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_75
+    if-eqz v0, :cond_7
 
     const/4 p0, 0x7
 
     return p0
 
-    .line 193
-    :cond_75
+    .line 189
+    :cond_7
     const-string v0, "sandcastles"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_80
+    if-eqz v0, :cond_8
 
     const/16 p0, 0x8
 
     return p0
 
-    .line 194
-    :cond_80
+    .line 190
+    :cond_8
     const-string v0, "night"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_8b
+    if-eqz p0, :cond_9
 
     const/16 p0, 0x9
 
     return p0
 
-    .line 195
-    :cond_8b
+    .line 191
+    :cond_9
     const/4 p0, -0x1
 
     return p0
 
-    .line 189
-    :cond_8d
-    :goto_8d
+    .line 185
+    :cond_a
+    :goto_0
     const/4 p0, 0x0
 
     return p0
 
-    .line 188
-    :cond_8f
-    :goto_8f
+    .line 184
+    :cond_b
+    :goto_1
     const/4 p0, 0x5
 
     return p0
 
-    .line 187
-    :cond_91
-    :goto_91
+    .line 183
+    :cond_c
+    :goto_2
     const/4 p0, 0x4
 
     return p0
 
-    .line 184
-    :cond_93
-    :goto_93
+    .line 180
+    :cond_d
+    :goto_3
     const/4 p0, 0x1
 
     return p0
 .end method
 
 .method private static themeVariant(Ljava/lang/String;)I
-    .registers 10
+    .locals 6
 
-    .line 199
+    .line 195
     nop
 
-    .line 200
+    .line 196
     nop
 
-    .line 201
-    const/4 v0, 0x5
+    .line 197
+    const-string v0, "1_1"
 
-    new-array v1, v0, [Ljava/lang/String;
+    const-string v1, "movie"
 
     const-string v2, "full_screen"
 
-    const/4 v3, 0x0
+    const-string v3, "16_9"
 
-    aput-object v2, v1, v3
+    const-string v4, "4_3"
 
-    const-string v2, "16_9"
+    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
 
-    const/4 v4, 0x1
+    move-result-object v0
 
-    aput-object v2, v1, v4
+    .line 198
+    const/4 v1, 0x0
 
-    const-string v2, "4_3"
+    move v2, v1
 
-    const/4 v5, 0x2
+    :goto_0
+    const/4 v3, 0x5
 
-    aput-object v2, v1, v5
+    if-ge v2, v3, :cond_1
 
-    const-string v2, "1_1"
+    .line 199
+    aget-object v4, v0, v2
 
-    const/4 v6, 0x3
+    invoke-virtual {p0, v4}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
-    aput-object v2, v1, v6
+    move-result v4
 
-    const-string v2, "movie"
+    .line 200
+    if-ltz v4, :cond_0
 
-    const/4 v7, 0x4
-
-    aput-object v2, v1, v7
-
-    .line 202
-    move v2, v3
-
-    :goto_1f
-    if-ge v2, v0, :cond_39
-
-    .line 203
-    aget-object v8, v1, v2
-
-    invoke-virtual {p0, v8}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
-
-    move-result v8
-
-    .line 204
-    if-ltz v8, :cond_36
-
-    .line 205
+    .line 201
     nop
 
-    .line 206
-    aget-object v1, v1, v2
+    .line 202
+    aget-object v0, v0, v2
 
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
 
-    move-result v1
+    move-result v0
 
-    add-int/2addr v8, v1
+    add-int/2addr v4, v0
 
-    invoke-virtual {p0, v8}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    invoke-virtual {p0, v4}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 207
-    goto :goto_3a
+    .line 203
+    goto :goto_1
 
-    .line 202
-    :cond_36
+    .line 198
+    :cond_0
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_1f
+    goto :goto_0
 
-    :cond_39
+    :cond_1
     const/4 v2, -0x1
 
-    .line 210
-    :goto_3a
-    const-string v1, "_h"
+    .line 206
+    :goto_1
+    const-string v0, "_h"
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    .line 211
-    if-nez v2, :cond_47
+    .line 207
+    const/4 v0, 0x2
 
-    if-eqz p0, :cond_45
+    if-nez v2, :cond_3
 
-    goto :goto_46
+    if-eqz p0, :cond_2
 
-    :cond_45
-    move v0, v5
+    goto :goto_2
 
-    :goto_46
-    return v0
+    :cond_2
+    move v3, v0
 
-    .line 212
-    :cond_47
-    if-ne v2, v4, :cond_4d
+    :goto_2
+    return v3
 
-    if-eqz p0, :cond_4c
+    .line 208
+    :cond_3
+    const/4 v4, 0x4
 
-    move v4, v7
+    const/4 v5, 0x1
 
-    :cond_4c
+    if-ne v2, v5, :cond_5
+
+    if-eqz p0, :cond_4
+
+    goto :goto_3
+
+    :cond_4
+    move v4, v5
+
+    :goto_3
     return v4
 
-    .line 213
-    :cond_4d
-    if-ne v2, v5, :cond_54
+    .line 209
+    :cond_5
+    if-ne v2, v0, :cond_7
 
-    if-eqz p0, :cond_52
+    if-eqz p0, :cond_6
 
-    goto :goto_53
+    move v1, v3
 
-    :cond_52
-    move v0, v3
+    :cond_6
+    return v1
 
-    :goto_53
-    return v0
+    .line 210
+    :cond_7
+    const/4 p0, 0x3
 
-    .line 214
-    :cond_54
-    if-ne v2, v6, :cond_57
+    if-ne v2, p0, :cond_8
 
-    return v6
+    return p0
 
-    .line 215
-    :cond_57
-    if-ne v2, v7, :cond_5b
+    .line 211
+    :cond_8
+    if-ne v2, v4, :cond_9
 
     const/4 p0, 0x6
 
     return p0
 
-    .line 216
-    :cond_5b
-    return v3
+    .line 212
+    :cond_9
+    return v1
 .end method

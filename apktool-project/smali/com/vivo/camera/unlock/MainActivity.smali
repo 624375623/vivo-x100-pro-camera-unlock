@@ -6,6 +6,7 @@
 # instance fields
 .field private cbBackFlash:Landroid/widget/CheckBox;
 .field private cbBlurCoverAnim:Landroid/widget/CheckBox;
+.field private cbCameraSense:Landroid/widget/CheckBox;
 .field private cbColorMerge:Landroid/widget/CheckBox;
 .field private cbDebug:Landroid/widget/CheckBox;
 .field private cbForce144:Landroid/widget/CheckBox;
@@ -23,6 +24,7 @@
 .field private cbMovieBlur4k:Landroid/widget/CheckBox;
 .field private cbMovieLutExt:Landroid/widget/CheckBox;
 .field private cbMovieLutImport:Landroid/widget/CheckBox;
+.field private cbNativePalette:Landroid/widget/CheckBox;
 .field private cbPhotoFilter:Landroid/widget/CheckBox;
 .field private cbPolaroid:Landroid/widget/CheckBox;
 .field private cbPortraitHidden:Landroid/widget/CheckBox;
@@ -364,6 +366,18 @@
     invoke-virtual {v1}, Landroid/widget/CheckBox;->isChecked()Z
     move-result v1
     const-string v2, "back_portrait_flash"
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    iget-object v1, p0, Lcom/vivo/camera/unlock/MainActivity;->cbNativePalette:Landroid/widget/CheckBox;
+    invoke-virtual {v1}, Landroid/widget/CheckBox;->isChecked()Z
+    move-result v1
+    const-string v2, "native_palette"
+    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    iget-object v1, p0, Lcom/vivo/camera/unlock/MainActivity;->cbCameraSense:Landroid/widget/CheckBox;
+    invoke-virtual {v1}, Landroid/widget/CheckBox;->isChecked()Z
+    move-result v1
+    const-string v2, "camera_sense"
     invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     iget-object v1, p0, Lcom/vivo/camera/unlock/MainActivity;->cbWatermarkAll:Landroid/widget/CheckBox;
@@ -834,6 +848,19 @@
     invoke-direct {v0, v9, v1, v2, v11}, Lcom/vivo/camera/unlock/MainActivity;->addCheck(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Z)Landroid/widget/CheckBox;
     move-result-object v1
     iput-object v1, v0, Lcom/vivo/camera/unlock/MainActivity;->cbBackFlash:Landroid/widget/CheckBox;
+    const/4 v11, 0x1
+    const-string v1, "native_palette"
+    const-string v2, "\u539f\u751f\u8c03\u8272\u76d8\uff08BlueImageTone\uff09"
+    invoke-direct {v0, v9, v1, v2, v11}, Lcom/vivo/camera/unlock/MainActivity;->addCheck(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Z)Landroid/widget/CheckBox;
+    move-result-object v1
+    iput-object v1, v0, Lcom/vivo/camera/unlock/MainActivity;->cbNativePalette:Landroid/widget/CheckBox;
+    const-string v1, "camera_sense"
+    const-string v2, "\u539f\u751f\u5149\u5f71\uff08\u4ec5\u5f00\u5173\u65e0\u7b97\u6cd5\uff09"
+    invoke-direct {v0, v9, v1, v2, v11}, Lcom/vivo/camera/unlock/MainActivity;->addCheck(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Z)Landroid/widget/CheckBox;
+    move-result-object v1
+    iput-object v1, v0, Lcom/vivo/camera/unlock/MainActivity;->cbCameraSense:Landroid/widget/CheckBox;
+    const-string v1, "\u5907\u6ce8\uff1a\u539f\u751f\u5149\u5f71\u4ec5\u89e3\u9501\u76f8\u673a\u5f00\u5173\uff0cX100 Pro \u6ca1\u6709\u5e95\u5c42\u7b97\u6cd5\uff0c\u5f00\u542f\u65e0\u5b9e\u9645\u6548\u679c\uff0c\u4e14\u53ef\u80fd\u4e0e HDR \u4e92\u65a5\u3002"
+    invoke-direct {v0, v9, v1}, Lcom/vivo/camera/unlock/MainActivity;->addHint(Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .line 184
     const-string v1, "\u6c34\u5370"
     invoke-direct {v0, v9, v1}, Lcom/vivo/camera/unlock/MainActivity;->addSection(Landroid/widget/LinearLayout;Ljava/lang/String;)V

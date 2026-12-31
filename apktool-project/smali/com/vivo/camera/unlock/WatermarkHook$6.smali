@@ -16,7 +16,7 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .locals 0
 
     .line 524
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
@@ -27,7 +27,7 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 6
+    .locals 4
 
     .line 527
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
@@ -38,7 +38,7 @@
 
     instance-of v0, v0, Ljava/lang/Integer;
 
-    if-eqz v0, :cond_37
+    if-eqz v0, :cond_1
 
     .line 528
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
@@ -52,19 +52,17 @@
     move-result v0
 
     .line 529
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->isThemeId(I)Z
     invoke-static {v0}, Lcom/vivo/camera/unlock/WatermarkHook;->access$500(I)Z
 
     move-result v2
 
     const/4 v3, 0x0
 
-    if-eqz v2, :cond_2d
+    if-eqz v2, :cond_0
 
     .line 530
     and-int/lit8 v0, v0, 0xf
 
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->themeSize(I)[I
     invoke-static {v0}, Lcom/vivo/camera/unlock/WatermarkHook;->access$700(I)[I
 
     move-result-object v0
@@ -84,8 +82,8 @@
     return-void
 
     .line 534
-    :cond_2d
-    if-gtz v0, :cond_37
+    :cond_0
+    if-gtz v0, :cond_1
 
     new-instance v0, Landroid/util/Size;
 
@@ -94,6 +92,6 @@
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
 
     .line 536
-    :cond_37
+    :cond_1
     return-void
 .end method

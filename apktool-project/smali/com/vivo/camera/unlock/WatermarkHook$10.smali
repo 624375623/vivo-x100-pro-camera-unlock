@@ -28,9 +28,9 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/reflect/Constructor;Ljava/lang/String;ZLjava/lang/reflect/Field;Ljava/lang/reflect/Field;)V
-    .registers 6
+    .locals 0
 
-    .line 737
+    .line 750
     iput-object p1, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$logoCtor:Ljava/lang/reflect/Constructor;
 
     iput-object p2, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$model:Ljava/lang/String;
@@ -49,14 +49,14 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 5
+    .locals 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Throwable;
         }
     .end annotation
 
-    .line 741
+    .line 754
     :try_start_0
     iget-object v0, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$logoCtor:Ljava/lang/reflect/Constructor;
 
@@ -70,39 +70,39 @@
 
     move-result-object v0
 
-    .line 742
+    .line 755
     iget-boolean v1, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$branded:Z
 
-    if-nez v1, :cond_1e
+    if-nez v1, :cond_0
 
-    .line 743
+    .line 756
     iget-object v1, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$title:Ljava/lang/reflect/Field;
 
     const-string v2, "vivo"
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 744
+    .line 757
     iget-object v1, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$product:Ljava/lang/reflect/Field;
 
     iget-object v2, p0, Lcom/vivo/camera/unlock/WatermarkHook$10;->val$model:Ljava/lang/String;
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 746
-    :cond_1e
+    .line 759
+    :cond_0
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
-    :try_end_21
-    .catchall {:try_start_0 .. :try_end_21} :catchall_22
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 749
-    goto :goto_3b
+    .line 762
+    goto :goto_0
 
-    .line 747
-    :catchall_22
+    .line 760
+    :catchall_0
     move-exception p1
 
-    .line 748
+    .line 761
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -125,7 +125,7 @@
 
     invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 750
-    :goto_3b
+    .line 763
+    :goto_0
     return-void
 .end method

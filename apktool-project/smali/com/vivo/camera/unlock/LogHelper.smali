@@ -89,7 +89,11 @@
     move-result-object v1
 
     .line 60
-    nop
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v3, 0x1d
+
+    if-lt v2, v3, :cond_ba
 
     .line 61
     nop
@@ -97,7 +101,7 @@
     .line 63
     const/4 v2, 0x0
 
-    :try_start_3a
+    :try_start_3f
     new-instance v3, Landroid/content/ContentValues;
 
     invoke-direct {v3}, Landroid/content/ContentValues;-><init>()V
@@ -141,31 +145,31 @@
     invoke-virtual {v4, v5, v3}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
 
     move-result-object v3
-    :try_end_64
-    .catchall {:try_start_3a .. :try_end_64} :catchall_a7
+    :try_end_69
+    .catchall {:try_start_3f .. :try_end_69} :catchall_ac
 
     .line 70
-    if-eqz v3, :cond_a6
+    if-eqz v3, :cond_ab
 
     .line 71
-    :try_start_66
+    :try_start_6b
     invoke-virtual {v4, v3}, Landroid/content/ContentResolver;->openOutputStream(Landroid/net/Uri;)Ljava/io/OutputStream;
 
     move-result-object v5
-    :try_end_6a
-    .catchall {:try_start_66 .. :try_end_6a} :catchall_a4
+    :try_end_6f
+    .catchall {:try_start_6b .. :try_end_6f} :catchall_a9
 
     .line 72
-    if-eqz v5, :cond_9c
+    if-eqz v5, :cond_a1
 
     .line 74
-    :try_start_6c
+    :try_start_71
     invoke-virtual {v5, p1}, Ljava/io/OutputStream;->write([B)V
-    :try_end_6f
-    .catchall {:try_start_6c .. :try_end_6f} :catchall_97
+    :try_end_74
+    .catchall {:try_start_71 .. :try_end_74} :catchall_9c
 
     .line 76
-    :try_start_6f
+    :try_start_74
     invoke-virtual {v5}, Ljava/io/OutputStream;->close()V
 
     .line 77
@@ -210,7 +214,7 @@
     return-object p0
 
     .line 76
-    :catchall_97
+    :catchall_9c
     move-exception v0
 
     invoke-virtual {v5}, Ljava/io/OutputStream;->close()V
@@ -219,7 +223,7 @@
     throw v0
 
     .line 72
-    :cond_9c
+    :cond_a1
     new-instance v0, Ljava/lang/IllegalStateException;
 
     const-string v4, "openOutputStream null"
@@ -227,51 +231,51 @@
     invoke-direct {v0, v4}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_a4
-    .catchall {:try_start_6f .. :try_end_a4} :catchall_a4
+    :try_end_a9
+    .catchall {:try_start_74 .. :try_end_a9} :catchall_a9
 
     .line 83
-    :catchall_a4
+    :catchall_a9
     move-exception v0
 
-    goto :goto_a9
+    goto :goto_ae
 
     .line 90
-    :cond_a6
-    goto :goto_b5
+    :cond_ab
+    goto :goto_ba
 
     .line 83
-    :catchall_a7
+    :catchall_ac
     move-exception v0
 
     move-object v3, v2
 
     .line 84
-    :goto_a9
-    if-eqz v3, :cond_b5
+    :goto_ae
+    if-eqz v3, :cond_ba
 
     .line 86
-    :try_start_ab
+    :try_start_b0
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
     invoke-virtual {v0, v3, v2, v2}, Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
-    :try_end_b2
-    .catchall {:try_start_ab .. :try_end_b2} :catchall_b3
+    :try_end_b7
+    .catchall {:try_start_b0 .. :try_end_b7} :catchall_b8
 
-    goto :goto_b4
+    goto :goto_b9
 
     .line 87
-    :catchall_b3
+    :catchall_b8
     move-exception v0
 
-    :goto_b4
+    :goto_b9
     nop
 
     .line 93
-    :cond_b5
-    :goto_b5
+    :cond_ba
+    :goto_ba
     sget-object v0, Landroid/os/Environment;->DIRECTORY_DOCUMENTS:Ljava/lang/String;
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
@@ -279,14 +283,14 @@
     move-result-object v0
 
     .line 94
-    if-nez v0, :cond_c1
+    if-nez v0, :cond_c6
 
     invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object v0
 
     .line 95
-    :cond_c1
+    :cond_c6
     new-instance p0, Ljava/io/File;
 
     invoke-direct {p0, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
@@ -297,10 +301,10 @@
     invoke-direct {v0, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
     .line 98
-    :try_start_cb
+    :try_start_d0
     invoke-virtual {v0, p1}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_ce
-    .catchall {:try_start_cb .. :try_end_ce} :catchall_ea
+    :try_end_d3
+    .catchall {:try_start_d0 .. :try_end_d3} :catchall_ef
 
     .line 100
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
@@ -334,7 +338,7 @@
     return-object p0
 
     .line 100
-    :catchall_ea
+    :catchall_ef
     move-exception p0
 
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V

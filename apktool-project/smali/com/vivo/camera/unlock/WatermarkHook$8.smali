@@ -16,7 +16,7 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 1
+    .locals 0
 
     .line 570
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
@@ -27,7 +27,7 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 6
+    .locals 4
 
     .line 573
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
@@ -36,7 +36,7 @@
 
     const/4 v1, 0x1
 
-    if-le v0, v1, :cond_52
+    if-le v0, v1, :cond_0
 
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
 
@@ -44,7 +44,7 @@
 
     instance-of v0, v0, Ljava/lang/String;
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_0
 
     .line 574
     iget-object v0, p1, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->args:[Ljava/lang/Object;
@@ -53,13 +53,12 @@
 
     check-cast v0, Ljava/lang/String;
 
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->themeSentinelForPath(Ljava/lang/String;)I
     invoke-static {v0}, Lcom/vivo/camera/unlock/WatermarkHook;->access$800(Ljava/lang/String;)I
 
     move-result v0
 
     .line 575
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_0
 
     .line 576
     new-instance v2, Ljava/lang/StringBuilder;
@@ -111,7 +110,6 @@
 
     check-cast v1, Landroid/content/Context;
 
-    # invokes: Lcom/vivo/camera/unlock/WatermarkHook;->buildThemeBytes(Landroid/content/Context;I)[B
     invoke-static {v1, v0}, Lcom/vivo/camera/unlock/WatermarkHook;->access$600(Landroid/content/Context;I)[B
 
     move-result-object v0
@@ -119,6 +117,6 @@
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
 
     .line 580
-    :cond_52
+    :cond_0
     return-void
 .end method

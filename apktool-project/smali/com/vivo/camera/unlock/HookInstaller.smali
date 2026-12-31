@@ -4481,7 +4481,7 @@
     .locals 6
 
     .line 1597
-    const-string v0, "ep.b"
+    const-string v0, "gp.b"
 
     sget-boolean v1, Lcom/vivo/camera/unlock/HookInstaller;->sHumanColorStyleHooked:Z
 
@@ -4537,7 +4537,7 @@
     invoke-static {v1, v3, v4}, Lde/robv/android/xposed/XposedBridge;->hookAllMethods(Ljava/lang/Class;Ljava/lang/String;Lde/robv/android/xposed/XC_MethodHook;)Ljava/util/Set;
 
     .line 1669
-    const-string v1, "com.android.vcamera.mode.manager.s1"
+    const-string v1, "com.android.vcamera.mode.manager.t1"
 
     invoke-static {v1, v2, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
@@ -4747,7 +4747,7 @@
 
     .line 1776
     :try_start_0
-    const-string v1, "ci.a$a"
+    const-string v1, "wh.b$a"
 
     invoke-static {v1, v0, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
@@ -4896,7 +4896,7 @@
 
     .line 668
     :try_start_0
-    const-string v0, "com.android.vcamera.mode.manager.s1"
+    const-string v0, "com.android.vcamera.mode.manager.t1"
 
     sget-object v1, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
@@ -4921,7 +4921,7 @@
     move-result-object v0
 
     .line 671
-    const-string v3, "ep.b"
+    const-string v3, "gp.b"
 
     sget-object v4, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
@@ -4937,7 +4937,7 @@
     move-result-object v3
 
     .line 673
-    const-string v4, "dp.e"
+    const-string v4, "fp.e"
 
     sget-object v5, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
@@ -6278,7 +6278,7 @@
     .line 620
     :goto_2
     :try_start_3
-    const-string v1, "com.android.camera.ui.commonui.moreui.i"
+    const-string v1, "com.android.camera.ui.commonui.moreui.j"
 
     .line 621
     invoke-static {v1, v0, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
@@ -6295,7 +6295,7 @@
     invoke-static {v1, v2, v3}, Lde/robv/android/xposed/XposedBridge;->hookAllMethods(Ljava/lang/Class;Ljava/lang/String;Lde/robv/android/xposed/XC_MethodHook;)Ljava/util/Set;
 
     .line 629
-    const-string v1, "moreui.i.P0 unblocked for video_advanced"
+    const-string v1, "moreui.j.P0 unblocked for video_advanced"
 
     invoke-static {v1}, Lcom/vivo/camera/unlock/HookInstaller;->log(Ljava/lang/String;)V
     :try_end_3
@@ -6309,7 +6309,7 @@
     .line 631
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v3, "hook moreui.i.P0 failed: "
+    const-string v3, "hook moreui.j.P0 failed: "
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -7051,7 +7051,7 @@
     .line 148
     :goto_0
     :try_start_1
-    const-string v2, "yb.y$b"
+    const-string v2, "wb.y$b"
 
     sget-object v3, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
@@ -7180,7 +7180,7 @@
 
     .line 1965
     :try_start_0
-    const-string v0, "dp.e"
+    const-string v0, "fp.e"
 
     const/4 v1, 0x0
 
@@ -7292,11 +7292,11 @@
     invoke-static {v1, v4, v5}, Lde/robv/android/xposed/XposedBridge;->hookAllMethods(Ljava/lang/Class;Ljava/lang/String;Lde/robv/android/xposed/XC_MethodHook;)Ljava/util/Set;
 
     .line 904
-    const-string v1, "h5.a"
+    const-string v1, "e5.a"
 
     const-string v2, "c"
 
-    const-string v3, "h5.a.c"
+    const-string v3, "e5.a.c"
 
     const/4 v4, 0x2
 
@@ -7380,7 +7380,7 @@
 
     .line 2154
     :try_start_0
-    const-string v0, "com.android.camera.ui.moduleui.additionui.filter.h"
+    const-string v0, "com.android.camera.ui.moduleui.additionui.filter.n"
 
     const/4 v1, 0x0
 
@@ -7494,7 +7494,7 @@
 
     .line 1061
     :try_start_0
-    const-string v0, "x7.b"
+    const-string v0, "v7.b"
 
     const/4 v1, 0x0
 
@@ -7510,7 +7510,7 @@
     invoke-static {v0, v2}, Lde/robv/android/xposed/XposedBridge;->hookAllConstructors(Ljava/lang/Class;Lde/robv/android/xposed/XC_MethodHook;)Ljava/util/Set;
 
     .line 1071
-    const-string v0, "x7.c"
+    const-string v0, "v7.c"
 
     invoke-static {v0, v1, p0}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
@@ -9454,6 +9454,27 @@
 
     sput-object p0, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
+    # v1.7.36: gate CameraSense + native BlueImageTone palette by module UI switches.
+    invoke-static {}, Lcom/vivo/camera/unlock/UnlockConfig;->load()Lcom/vivo/camera/unlock/UnlockConfig;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/vivo/camera/unlock/HookInstaller;->cfg:Lcom/vivo/camera/unlock/UnlockConfig;
+
+    iget-boolean v1, v0, Lcom/vivo/camera/unlock/UnlockConfig;->cameraSense:Z
+
+    if-eqz v1, :cond_no_camera_sense
+
+    invoke-static {p0}, Lcom/vivo/camera/unlock/NativePaletteHook;->installCameraSense(Ljava/lang/ClassLoader;)V
+
+    :cond_no_camera_sense
+    iget-boolean v1, v0, Lcom/vivo/camera/unlock/UnlockConfig;->nativePalette:Z
+
+    if-eqz v1, :cond_no_native_palette
+
+    invoke-static {p0}, Lcom/vivo/camera/unlock/NativePaletteHook;->installNativePalette(Ljava/lang/ClassLoader;)V
+
+    :cond_no_native_palette
     .line 73
     sget-object p0, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
 
@@ -9600,6 +9621,10 @@
     invoke-static {p0}, Lcom/vivo/camera/unlock/StyleHook;->install(Ljava/lang/ClassLoader;)V
 
     :cond_style_x
+    sget-object p0, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
+
+    invoke-static {p0}, Lcom/vivo/camera/unlock/FilterButtonHook;->install(Ljava/lang/ClassLoader;)V
+
     .line 93
     sget-object p0, Lcom/vivo/camera/unlock/HookInstaller;->cfg:Lcom/vivo/camera/unlock/UnlockConfig;
 
@@ -9709,6 +9734,10 @@
     iget-object p0, p0, Lcom/vivo/camera/unlock/UnlockConfig;->watermarkModel:Ljava/lang/String;
 
     invoke-static {v0, v1, p0}, Lcom/vivo/camera/unlock/WatermarkHook;->install(Ljava/lang/ClassLoader;ZLjava/lang/String;)V
+
+    sget-object v0, Lcom/vivo/camera/unlock/HookInstaller;->sCl:Ljava/lang/ClassLoader;
+
+    invoke-static {v0}, Lcom/vivo/camera/unlock/SeasonalDrawableHook;->install(Ljava/lang/ClassLoader;)V
 
     .line 112
     invoke-static {}, Lcom/vivo/camera/unlock/HookInstaller;->lateJoin()V
@@ -11346,7 +11375,7 @@
 .end method
 
 .method static declared-synchronized log(Ljava/lang/String;)V
-    .locals 3
+    .locals 4
 
     const-string v0, "[VivoCamUnlock] "
 
@@ -11373,6 +11402,9 @@
     move-result-object p0
 
     invoke-static {p0}, Lde/robv/android/xposed/XposedBridge;->log(Ljava/lang/String;)V
+
+    const-string v3, "VivoCamUnlock"
+    invoke-static {v3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 3511
     monitor-exit v1
@@ -13699,7 +13731,7 @@
     .locals 5
 
     :try_start_0
-    const-string v0, "l4.a"
+    const-string v0, "j4.a"
 
     const/4 v1, 0x0
 
@@ -13764,7 +13796,7 @@
     .locals 4
 
     :try_start_0
-    const-string v0, "y6.b"
+    const-string v0, "u6.b"
 
     const/4 v1, 0x0
 

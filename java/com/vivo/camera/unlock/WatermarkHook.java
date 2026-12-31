@@ -312,7 +312,7 @@ public final class WatermarkHook {
         }
     }
 
-    private static java.io.InputStream openThemeAsset(Context ctx, String entry) {
+    static java.io.InputStream openThemeAsset(Context ctx, String entry) {
         String path = sModulePath;
         if (path != null && !path.isEmpty()) {
             java.util.zip.ZipFile zf = null;

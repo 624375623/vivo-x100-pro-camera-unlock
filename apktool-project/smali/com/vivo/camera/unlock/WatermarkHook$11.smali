@@ -20,9 +20,9 @@
 
 # direct methods
 .method constructor <init>(Ljava/lang/String;)V
-    .registers 2
+    .locals 0
 
-    .line 753
+    .line 766
     iput-object p1, p0, Lcom/vivo/camera/unlock/WatermarkHook$11;->val$limited:Ljava/lang/String;
 
     invoke-direct {p0}, Lde/robv/android/xposed/XC_MethodHook;-><init>()V
@@ -33,13 +33,13 @@
 
 # virtual methods
 .method protected beforeHookedMethod(Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;)V
-    .registers 3
+    .locals 1
 
-    .line 756
+    .line 769
     iget-object v0, p0, Lcom/vivo/camera/unlock/WatermarkHook$11;->val$limited:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Lde/robv/android/xposed/XC_MethodHook$MethodHookParam;->setResult(Ljava/lang/Object;)V
 
-    .line 757
+    .line 770
     return-void
 .end method

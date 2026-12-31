@@ -235,8 +235,22 @@
     if-nez v14, :cond_6f
 
     .line 50
+    const-string v14, "humanity_life"
+
+    invoke-virtual {v9, v14}, Ljava/util/ArrayList;->indexOf(Ljava/lang/Object;)I
+
+    move-result v14
+
+    if-gez v14, :cond_extra_append
+
+    invoke-virtual {v9, v14, v13}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)Z
+
+    goto :cond_extra_added
+
+    :cond_extra_append
     invoke-virtual {v9, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
+    :cond_extra_added
     .line 51
     add-int/lit8 v12, v12, 0x1
 
@@ -386,7 +400,10 @@
     :catchall_e3
     move-exception p0
 
+    :try_start_e4
     monitor-exit v0
+    :try_end_e5
+    .catchall {:try_start_e4 .. :try_end_e5} :catchall_e3
 
     throw p0
 .end method
